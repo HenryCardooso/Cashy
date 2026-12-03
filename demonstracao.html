@@ -1,0 +1,176 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f7f2" />
+    <meta name="description" content="Conheça o Cashy em uma demonstração guiada com dados fictícios de orçamento, comparação mensal e metas." />
+    <title>Demonstração guiada | Cashy</title>
+    <link rel="icon" href="images/logo.png" type="image/png" />
+    <link rel="stylesheet" href="css/accessibility.css?v=2" />
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/product-polish.css?v=29" />
+    <link rel="stylesheet" href="css/demonstracao.css?v=1" />
+    <link rel="stylesheet" href="css/demo-access.css?v=1" />
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem("cashyTema") || "light";
+      } catch (_) {
+        document.documentElement.dataset.theme = "light";
+      }
+    </script>
+    <script src="js/theme.js?v=2" defer></script>
+    <script src="js/demonstracao.js?v=1" defer></script>
+      <link rel="stylesheet" href="css/visual-refresh.css?v=5" />
+    <script src="js/motion.js?v=1" defer></script>
+</head>
+  <body class="demo-page">
+    <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+    <header class="edu-header">
+      <a class="edu-logo" href="index.html" aria-label="Cashy, página inicial">cashy<span>.</span></a>
+      <nav aria-label="Navegação da demonstração">
+        <a href="index.html">Início</a>
+        <a class="active" aria-current="page" href="demonstracao.html">Demonstração</a>
+        <a href="login.html?modo=cadastro">Criar conta</a>
+      </nav>
+      <a class="account-link" href="index.html">Cashy</a>
+    </header>
+
+    <main class="demo-main" id="main-content" tabindex="-1">
+      <section class="demo-hero" aria-labelledby="demoTitle">
+        <div>
+          <span class="eyebrow">CONHEÇA O CASHY NA PRÁTICA</span>
+          <h1 id="demoTitle">Um mês de finanças,<br /><span>passo a passo.</span></h1>
+          <p>Acompanhe a história fictícia da Marina e veja como registros, comparação mensal e metas ajudam a organizar as decisões do dia a dia.</p>
+          <div class="demo-safety"><span aria-hidden="true">✦</span> Exemplo fictício; os valores não são enviados nem salvos.</div>
+          <div class="demo-account-card demo-account-card-inline" aria-labelledby="demoAccountTitle">
+            <div><span class="demo-account-eyebrow">PARA APRESENTAR O CASHY</span><h2 id="demoAccountTitle">Quer explorar o painel completo?</h2><p>Acesse uma conta pronta com dados fictícios, metas e cursos iniciados.</p></div>
+            <button class="demo-account-button" type="button" data-demo-account-button>Entrar na conta de testes <span aria-hidden="true">→</span></button>
+            <p class="demo-account-status" data-demo-account-status role="status" aria-live="polite"></p>
+            <small>Conta compartilhada para apresentações. Ao entrar, ela é restaurada; não use informações pessoais.</small>
+          </div>
+        </div>
+        <aside class="demo-hero-card" aria-label="Resumo do exemplo de Marina">
+          <span class="demo-avatar" aria-hidden="true">M</span>
+          <div><strong>Marina, 26 anos</strong><small>Um exemplo de organização mensal</small></div>
+          <span class="demo-hero-arrow" aria-hidden="true">↗</span>
+        </aside>
+      </section>
+
+      <section class="demo-workspace" aria-label="Demonstração interativa do Cashy">
+        <div class="demo-workspace-heading">
+          <div><span class="eyebrow">JORNADA INTERATIVA</span><h2>Veja o Cashy em ação</h2></div>
+          <button class="demo-reset" id="demoReset" type="button">↺ Reiniciar demonstração</button>
+        </div>
+
+        <nav class="demo-stepper" aria-label="Etapas da demonstração">
+          <button class="demo-step-button" type="button" data-demo-step="0" aria-current="step"><span>1</span><small>Registrar</small></button>
+          <i aria-hidden="true"></i>
+          <button class="demo-step-button" type="button" data-demo-step="1" disabled><span>2</span><small>Comparar</small></button>
+          <i aria-hidden="true"></i>
+          <button class="demo-step-button" type="button" data-demo-step="2" disabled><span>3</span><small>Criar meta</small></button>
+          <i aria-hidden="true"></i>
+          <button class="demo-step-button" type="button" data-demo-step="3" disabled><span>4</span><small>Planejar</small></button>
+        </nav>
+        <div class="demo-progress" role="progressbar" aria-label="Progresso da demonstração" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span id="demoProgressBar"></span></div>
+
+        <div class="demo-panels">
+          <section class="demo-panel" data-demo-panel="0" aria-labelledby="stepOneTitle">
+            <div class="demo-stage-heading"><span class="demo-stage-label">ETAPA 1 · REGISTROS</span><h3 id="stepOneTitle" tabindex="-1">O que entra e o que sai?</h3><p>Marina recebe uma renda mensal e registra despesas para entender seu saldo.</p></div>
+            <div class="demo-metrics">
+              <article><span>Renda do mês</span><strong id="demoIncome">R$ 4.500,00</strong></article>
+              <article><span>Despesas registradas</span><strong id="demoExpenses">R$ 3.670,00</strong></article>
+              <article class="demo-balance"><span>Saldo do mês</span><strong id="demoBalance">R$ 830,00</strong></article>
+            </div>
+            <div class="demo-table-wrap">
+              <table class="demo-table">
+                <caption>Despesas fictícias registradas neste mês</caption>
+                <thead><tr><th scope="col">Categoria</th><th scope="col">Descrição</th><th scope="col">Valor</th></tr></thead>
+                <tbody id="demoTransactions">
+                  <tr><td>Moradia</td><td>Aluguel</td><td>R$ 1.400,00</td></tr>
+                  <tr><td>Mercado</td><td>Compras do mês</td><td>R$ 780,00</td></tr>
+                  <tr><td>Transporte</td><td>Passagens e deslocamentos</td><td>R$ 330,00</td></tr>
+                  <tr><td>Alimentação</td><td>Refeições fora</td><td>R$ 420,00</td></tr>
+                  <tr><td>Contas</td><td>Água, luz e internet</td><td>R$ 310,00</td></tr>
+                  <tr><td>Estudos</td><td>Curso e materiais</td><td>R$ 160,00</td></tr>
+                  <tr><td>Lazer</td><td>Passeios</td><td>R$ 270,00</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="demo-action-row">
+              <p id="expenseActionStatus" aria-live="polite">Experimente registrar uma despesa fictícia para continuar.</p>
+              <button class="demo-primary-button" id="addDemoExpense" type="button">＋ Registrar gasto de R$ 80</button>
+            </div>
+          </section>
+
+          <section class="demo-panel" data-demo-panel="1" aria-labelledby="stepTwoTitle" hidden>
+            <div class="demo-stage-heading"><span class="demo-stage-label">ETAPA 2 · COMPARAÇÃO</span><h3 id="stepTwoTitle" tabindex="-1">Como este mês mudou?</h3><p>O Cashy coloca os períodos lado a lado para destacar onde os gastos variaram.</p></div>
+            <div class="demo-comparison-summary">
+              <div><span>Despesas do mês anterior</span><strong id="previousTotal">R$ 3.450,00</strong></div>
+              <span class="demo-comparison-arrow" aria-hidden="true">→</span>
+              <div><span>Despesas deste mês</span><strong id="currentTotal">R$ 3.670,00</strong></div>
+              <div class="demo-change-pill" id="expenseChange">+6,4%</div>
+            </div>
+            <div class="demo-category-comparison" id="categoryComparison" aria-label="Variação das despesas por categoria"></div>
+            <p class="demo-insight" id="comparisonInsight">A alimentação fora de casa aumentou em relação ao mês anterior.</p>
+          </section>
+
+          <section class="demo-panel" data-demo-panel="2" aria-labelledby="stepThreeTitle" hidden>
+            <div class="demo-stage-heading"><span class="demo-stage-label">ETAPA 3 · OBJETIVOS</span><h3 id="stepThreeTitle" tabindex="-1">Dê um destino ao seu dinheiro.</h3><p>Marina quer formar uma reserva. Defina o objetivo e veja como o Cashy acompanha o progresso.</p></div>
+            <div class="demo-goal-layout">
+              <form class="demo-goal-form" id="demoGoalForm">
+                <label for="demoGoalName">Nome da meta</label>
+                <input id="demoGoalName" name="name" type="text" value="Reserva de emergência" maxlength="50" required />
+                <label for="demoGoalTarget">Valor desejado (R$)</label>
+                <input id="demoGoalTarget" name="target" type="number" min="100" step="50" value="3000" required />
+                <button class="demo-primary-button" type="submit">Criar meta fictícia</button>
+                <p id="goalActionStatus" aria-live="polite">No exemplo, Marina já separou R$ 600 para começar.</p>
+              </form>
+              <article class="demo-goal-preview" aria-label="Prévia da meta de Marina">
+                <span class="demo-goal-icon" aria-hidden="true">◎</span>
+                <span class="demo-stage-label">META DA MARINA</span>
+                <h4 id="goalPreviewName">Reserva de emergência</h4>
+                <div class="demo-goal-amounts"><strong id="goalSaved">R$ 600,00</strong><span>de <span id="goalTargetPreview">R$ 3.000,00</span></span></div>
+                <div class="demo-goal-track" id="goalProgressTrack" role="progressbar" aria-label="Progresso da meta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20"><span id="goalProgressFill"></span></div>
+                <strong class="demo-goal-percent" id="goalProgressText">20% concluído</strong>
+              </article>
+            </div>
+          </section>
+
+          <section class="demo-panel" data-demo-panel="3" aria-labelledby="stepFourTitle" hidden>
+            <div class="demo-stage-heading"><span class="demo-stage-label">ETAPA 4 · PLANEJAMENTO</span><h3 id="stepFourTitle" tabindex="-1">Quanto separar por mês?</h3><p>Teste um valor mensal e veja o efeito estimado no orçamento e na meta.</p></div>
+            <div class="demo-planner">
+              <label class="demo-range-label" for="monthlyContribution"><span>Guardar por mês</span><strong id="monthlyContributionValue">R$ 300,00</strong></label>
+              <input id="monthlyContribution" type="range" min="0" max="830" step="10" value="300" />
+              <div class="demo-range-limits"><span>R$ 0</span><span id="availableLimit">Saldo disponível: R$ 830,00</span></div>
+              <div class="demo-plan-results">
+                <article><span>Fica livre no orçamento</span><strong id="remainingBalance">R$ 530,00</strong></article>
+                <article><span>Meta em 6 meses</span><strong id="sixMonthProgress">R$ 2.400,00</strong><div class="demo-goal-track" role="progressbar" aria-label="Projeção do progresso em seis meses" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><span id="sixMonthProgressFill"></span></div></article>
+                <article><span>Tempo estimado até a meta</span><strong id="monthsToGoal">8 meses</strong></article>
+              </div>
+              <p class="demo-plan-note" id="planNote">Estimativa simples, sem considerar rendimentos ou mudanças futuras.</p>
+            </div>
+            <div class="demo-completion"><div><span class="eyebrow">JORNADA CONCLUÍDA</span><h4>Agora os números viraram um plano.</h4><p>Você viu como registrar, comparar, criar objetivos e testar uma decisão no Cashy.</p></div><a class="demo-primary-button" href="login.html?modo=cadastro">Criar minha conta <span aria-hidden="true">→</span></a></div>
+          </section>
+        </div>
+
+        <div class="demo-navigation">
+          <button class="demo-back-button" id="demoBack" type="button" disabled>← Voltar</button>
+          <span id="demoStepStatus" aria-live="polite">Etapa 1 de 4</span>
+          <button class="demo-primary-button" id="demoNext" type="button">Continuar →</button>
+        </div>
+      </section>
+
+      <p class="demo-disclaimer">Esta demonstração usa dados de exemplo que existem enquanto a página está aberta. Os valores que você informa aqui não são enviados nem salvos; a jornada não cria uma conta nem altera os registros reais.</p>
+      <footer class="edu-footer">
+        <a class="edu-logo" href="index.html">cashy<span>.</span></a>
+        <p>Educação financeira para a vida real.</p>
+        <a href="privacidade.html">Privacidade e dados</a>
+        <a href="termos.html">Termos</a>
+        <a href="index.html">Voltar ao Cashy</a>
+      </footer>
+    </main>
+    <script src="js/api.js?v=7"></script>
+    <script src="js/demo-access.js?v=2"></script>
+  </body>
+</html>

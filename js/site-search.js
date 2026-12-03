@@ -6,6 +6,7 @@
   if (!input || !list || !status) return;
   const pages = [
     ["Página inicial", "começar Cashy educação financeira", "index.html"],
+    ["Demonstração e conta de testes", "modo demonstração acessar conta de apresentação perfil fictício orçamento comparação meses metas movimentações relatórios cursos", "demonstracao.html"],
     ["Cursos de educação financeira", "trilha aprender nível iniciante intermediário avançado XP", "educacao.html#trilha"],
     ["Planejar orçamento", "renda despesas orçamento categorias receitas gastos", "planejamento.html"],
     ["Reserva e metas", "reserva emergência objetivo guardar prazo", "reserva.html"],

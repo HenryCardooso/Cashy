@@ -56,6 +56,10 @@ As tabelas financeiras e educativas usam o identificador da conta e são apagada
 
 A preferência de tema, planos de orçamento e reserva, progresso de visitante, desafios e estado do tour ficam no armazenamento local deste navegador. Avatar, preferências de perfil e progresso de pessoa conectada ficam no banco; o lembrete configurado é exibido dentro do painel Cashy. E-mail e notificações push ainda não estão configurados. Os cadastros antigos armazenados no navegador não são importados para o MySQL.
 
+## Conta de apresentação
+
+Na página da demonstração guiada ou no acesso à conta, use **Entrar na conta de testes** para abrir um perfil fictício com movimentações de dois meses, metas e progresso educativo. O acesso exige o servidor PHP e o banco Cashy configurado. A conta é compartilhada por quem usa esse botão no mesmo banco e é restaurada a cada entrada; não use informações pessoais nela. Alterações feitas nela não modificam outras contas. A senha aleatória da conta de apresentação não é exibida nem usada para contas pessoais.
+
 ## Recuperação de senha
 
 A recuperação por e-mail ainda não foi configurada; não há redefinição automática nem canal de suporte definido neste protótipo. Não solicite nem compartilhe senhas. Uma futura recuperação exigirá provedor de e-mail, tokens aleatórios de uso único com expiração, limitação de tentativas e respostas que não revelem se uma conta existe.

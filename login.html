@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="css/accessibility.css?v=2" />
     <link rel="stylesheet" href="css/theme.css" />
     <link rel="stylesheet" href="css/product-polish.css?v=29" />
+    <link rel="stylesheet" href="css/demo-access.css?v=1" />
     <script>
       try {
         document.documentElement.dataset.theme =
@@ -19,7 +20,9 @@
       }
     </script>
     <script src="js/theme.js?v=2" defer></script>
-  </head>
+      <link rel="stylesheet" href="css/visual-refresh.css?v=5" />
+    <script src="js/motion.js?v=1" defer></script>
+</head>
   <body>
     <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
     <main class="login-container" id="main-content" tabindex="-1">
@@ -144,6 +147,18 @@
           </button>
           <p class="message" id="mensagem" role="alert" aria-live="polite"></p>
         </form>
+        <section class="demo-account-card" aria-labelledby="demoAccountTitle">
+          <div>
+            <span class="demo-account-eyebrow">PARA APRESENTAÇÕES</span>
+            <h2 id="demoAccountTitle">Acessar conta de testes</h2>
+            <p>Entre em um perfil fictício com movimentações, metas e progresso de cursos já preenchidos.</p>
+          </div>
+          <button class="demo-account-button" type="button" data-demo-account-button>
+            Entrar na conta de apresentação <span aria-hidden="true">→</span>
+          </button>
+          <p class="demo-account-status" data-demo-account-status role="status" aria-live="polite"></p>
+          <small>Conta compartilhada para apresentações. Os dados são restaurados a cada acesso; não use informações pessoais.</small>
+        </section>
         <p class="privacy-note">
           Movimentações, metas e progresso dos cursos ficam na sua conta.
           <a href="privacidade.html">Veja como são armazenados</a>.
@@ -172,7 +187,8 @@
       <a href="privacidade.html">Privacidade e dados</a
       ><a href="termos.html">Termos de uso</a>
     </footer>
-    <script src="js/api.js?v=5"></script>
-    <script src="js/login.js"></script>
+    <script src="js/api.js?v=7"></script>
+    <script src="js/demo-access.js?v=2"></script>
+    <script src="js/login.js?v=2"></script>
   </body>
 </html>

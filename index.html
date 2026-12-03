@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
@@ -27,7 +27,9 @@
       }
     </script>
     <script src="js/theme.js?v=2" defer></script>
-  </head>
+      <link rel="stylesheet" href="css/visual-refresh.css?v=5" />
+    <script src="js/motion.js?v=1" defer></script>
+</head>
 
   <body class="home-page home-auth-loading">
     <a href="#conteudo" class="skip-link">Ir para o conteúdo</a>
@@ -42,12 +44,14 @@
         <a href="#recursos" data-home-guest>Recursos</a>
         <a href="#como-funciona" data-home-guest>Como funciona</a>
         <a href="educacao.html" data-home-guest>Educação financeira</a>
+        <a href="demonstracao.html" data-home-guest>Demonstração</a>
         <a href="empresas.html" data-home-guest>Cashy Empresas</a>
         <a href="#sobre" data-home-guest>Sobre</a>
         <a href="dashboard.html" data-home-member hidden>Meu espaço</a>
         <a href="#memberHome" data-home-member hidden>Recursos</a>
         <a href="educacao.html" data-home-member hidden>Aprender</a>
         <a href="planejamento.html" data-home-member hidden>Planejar</a>
+        <a href="demonstracao.html" data-home-member hidden>Demonstração</a>
         <a href="empresas.html" data-home-member hidden>Cashy Empresas</a>
 
         <!-- Aparece só no menu mobile (preenchido pelo script.js) -->
@@ -108,6 +112,9 @@
             >
               Acessar minha conta
             </a>
+            <a href="demonstracao.html" class="btn btn-ghost btn-large">
+              Ver demonstração guiada
+            </a>
           </div>
         </div>
 
@@ -143,6 +150,7 @@
           <a class="btn btn-green btn-large" href="dashboard.html"
             >Abrir meu painel <span aria-hidden="true">→</span></a
           >
+          <a class="btn btn-ghost btn-large" href="demonstracao.html">Ver demonstração guiada</a>
         </div>
         <div class="member-home-heading">
           <span class="eyebrow">RECURSOS DA SUA CONTA</span>
@@ -416,7 +424,7 @@
       </span>
     </footer>
 
-    <script src="js/api.js?v=5"></script>
+    <script src="js/api.js?v=7"></script>
     <script src="js/script.js"></script>
     <script src="js/chatbot.js?v=6"></script>
   </body>

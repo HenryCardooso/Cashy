@@ -3,12 +3,14 @@
 
   const chartDescription = document.getElementById("chartDescription");
   let user;
+  let demoAccount = false;
   let transactions;
   let goals;
   try {
     const session = await CashyAPI.auth.me();
     if (!session.authenticated) { location.replace("login.html"); return; }
     user = session.user;
+    demoAccount = Boolean(session.demo_account);
     let education;
     let accountProfile;
     [transactions, goals, education, accountProfile] = await Promise.all([CashyAPI.transactions.list(), CashyAPI.goals.list(), CashyAPI.education.get(), CashyAPI.profile.get()]);
@@ -20,6 +22,8 @@
   }
 
   const firstName = user.name.trim().split(/\s+/)[0] || "pessoa";
+  const demoNotice = document.getElementById("demoAccountNotice");
+  if (demoNotice) demoNotice.hidden = !demoAccount;
   const hour = new Date().getHours();
   document.getElementById("greeting").textContent = hour < 12 ? "Bom dia" : hour < 18 ? "Boa tarde" : "Boa noite";
   document.getElementById("userName").textContent = firstName;

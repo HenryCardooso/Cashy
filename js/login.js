@@ -74,7 +74,10 @@
   async function checkSession() {
     try {
       const result = await CashyAPI.auth.me();
-      if (result.authenticated) location.replace(destinationAfterLogin());
+      if (result.authenticated) {
+        CashyAPI.ui.showLoadingScreen("Sessão ativa", "Abrindo seu espaço no Cashy...");
+        setTimeout(() => location.replace(destinationAfterLogin()), 250);
+      }
     } catch (error) {
       showMessage(error.message, "erro");
     }
@@ -139,7 +142,8 @@
         ? await CashyAPI.auth.register({ name: nameField.value.trim(), email, password, remember: remember.checked })
         : await CashyAPI.auth.login({ email, password, remember: remember.checked });
       showMessage(mode === "register" ? "Conta criada! Abrindo o Cashy…" : "Login realizado! Abrindo o Cashy…", "sucesso");
-      setTimeout(() => location.assign(destinationAfterLogin()), 350);
+      CashyAPI.ui.showLoadingScreen("Acesso confirmado", "Preparando sua conta e abrindo o Cashy...");
+      setTimeout(() => location.assign(destinationAfterLogin()), 450);
     } catch (error) {
       if (error.code === "email_exists") {
         emailField.setAttribute("aria-invalid", "true");

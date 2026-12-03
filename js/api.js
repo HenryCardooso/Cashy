@@ -5,6 +5,46 @@
   let csrfToken = null;
   let csrfRequest = null;
 
+  function ensureLoadingScreen() {
+    let screen = document.getElementById("cashyRouteLoader");
+    if (screen) return screen;
+
+    screen = document.createElement("div");
+    screen.id = "cashyRouteLoader";
+    screen.className = "cashy-route-loader";
+    screen.hidden = true;
+    screen.setAttribute("role", "status");
+    screen.setAttribute("aria-live", "polite");
+
+    const card = document.createElement("div");
+    card.className = "cashy-route-loader__card";
+    const spinner = document.createElement("span");
+    spinner.className = "cashy-route-loader__spinner";
+    spinner.setAttribute("aria-hidden", "true");
+    const title = document.createElement("strong");
+    title.className = "cashy-route-loader__title";
+    const description = document.createElement("p");
+    description.className = "cashy-route-loader__description";
+    card.append(spinner, title, description);
+    screen.append(card);
+    document.body.append(screen);
+    return screen;
+  }
+
+  function showLoadingScreen(title, description) {
+    const screen = ensureLoadingScreen();
+    screen.querySelector(".cashy-route-loader__title").textContent = title || "Abrindo o Cashy";
+    screen.querySelector(".cashy-route-loader__description").textContent = description || "Preparando sua página...";
+    screen.hidden = false;
+    document.documentElement.classList.add("cashy-auth-pending");
+  }
+
+  function hideLoadingScreen() {
+    const screen = document.getElementById("cashyRouteLoader");
+    if (screen) screen.hidden = true;
+    document.documentElement.classList.remove("cashy-auth-pending");
+  }
+
   async function readJson(response) {
     let data;
     try { data = await response.json(); }
@@ -50,10 +90,12 @@
   }
 
   window.CashyAPI = {
+    ui: { showLoadingScreen, hideLoadingScreen },
     auth: {
       me: () => request("auth.php?action=me"),
       register: (data) => request("auth.php", { method: "POST", body: Object.assign({ action: "register" }, data) }),
       login: (data) => request("auth.php", { method: "POST", body: Object.assign({ action: "login" }, data) }),
+      demo: () => request("demo.php", { method: "POST", body: { action: "enter" } }),
       logout: () => request("auth.php", { method: "POST", body: { action: "logout" } })
     },
     transactions: {
@@ -97,13 +139,13 @@
   ]);
   const currentPage = (location.pathname.split("/").pop() || "").toLowerCase();
   if (protectedPages.has(currentPage)) {
-    document.documentElement.style.visibility = "hidden";
+    showLoadingScreen("Confirmando seu acesso", "Carregando sua área pessoal...");
     const loginUrl = new URL("login.html", document.baseURI);
     loginUrl.searchParams.set("destino", location.pathname + location.search + location.hash);
     loginUrl.searchParams.set("aviso", "login");
     window.CashyAPI.auth.me().then((result) => {
       if (result && result.authenticated) {
-        document.documentElement.style.visibility = "";
+        hideLoadingScreen();
         window.dispatchEvent(new CustomEvent("cashy:auth-state", { detail: { authenticated: true, user: result.user } }));
         return;
       }
