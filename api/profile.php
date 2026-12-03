@@ -34,15 +34,8 @@ try {
     $input = api_input();
     $action = (string)($input['action'] ?? '');
 
-    if (!empty($_SESSION['demo_account']) && $action === 'password') {
-        api_error('demo_profile_locked', 'A conta de apresentação não permite trocar a senha.', 403);
-    }
-
     if ($action === 'update') {
         $name = trim((string)($input['name'] ?? ''));
-        if (!empty($_SESSION['demo_account']) && $name !== (string)($_SESSION['user_name'] ?? '')) {
-            api_error('demo_profile_locked', 'O nome da conta de apresentação é fixo para manter os dados de demonstração.', 403);
-        }
         $avatarKey = (string)($input['avatar_key'] ?? 'leaf');
         $avatarColor = (string)($input['avatar_color'] ?? 'green');
         $preferences = $input['preferences'] ?? [];

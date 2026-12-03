@@ -191,7 +191,6 @@ function api_clear_credential_login_failures(PDO $pdo, string $credentialHash): 
 function api_login_user(int $userId, string $name, string $email, bool $remember): void
 {
     session_regenerate_id(true);
-    unset($_SESSION['demo_account']);
     $_SESSION['user_id'] = $userId;
     $_SESSION['user_name'] = $name;
     $_SESSION['user_email'] = $email;
@@ -221,6 +220,11 @@ function api_clear_session(): void
     ]);
     $_SESSION = [];
     session_destroy();
+}
+
+// Invalida sessões antigas da conta de testes que foi removida do Cashy.
+if (!empty($_SESSION['demo_account'])) {
+    api_clear_session();
 }
 
 function api_db_failure(Throwable $error): never

@@ -95,7 +95,6 @@
       me: () => request("auth.php?action=me"),
       register: (data) => request("auth.php", { method: "POST", body: Object.assign({ action: "register" }, data) }),
       login: (data) => request("auth.php", { method: "POST", body: Object.assign({ action: "login" }, data) }),
-      demo: () => request("demo.php", { method: "POST", body: { action: "enter" } }),
       logout: () => request("auth.php", { method: "POST", body: { action: "logout" } })
     },
     transactions: {

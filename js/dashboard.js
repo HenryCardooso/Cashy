@@ -3,14 +3,12 @@
 
   const chartDescription = document.getElementById("chartDescription");
   let user;
-  let demoAccount = false;
   let transactions;
   let goals;
   try {
     const session = await CashyAPI.auth.me();
     if (!session.authenticated) { location.replace("login.html"); return; }
     user = session.user;
-    demoAccount = Boolean(session.demo_account);
     let education;
     let accountProfile;
     [transactions, goals, education, accountProfile] = await Promise.all([CashyAPI.transactions.list(), CashyAPI.goals.list(), CashyAPI.education.get(), CashyAPI.profile.get()]);
@@ -22,8 +20,6 @@
   }
 
   const firstName = user.name.trim().split(/\s+/)[0] || "pessoa";
-  const demoNotice = document.getElementById("demoAccountNotice");
-  if (demoNotice) demoNotice.hidden = !demoAccount;
   const hour = new Date().getHours();
   document.getElementById("greeting").textContent = hour < 12 ? "Bom dia" : hour < 18 ? "Boa tarde" : "Boa noite";
   document.getElementById("userName").textContent = firstName;
@@ -108,24 +104,44 @@
 
   const sidebar = document.getElementById("sidebar");
   const menuToggle = document.getElementById("menuToggle");
-  menuToggle.addEventListener("click", () => {
-    const open = sidebar.classList.toggle("open");
+  function setSidebarOpen(open, restoreToggleFocus = false) {
+    sidebar.classList.toggle("open", open);
+    document.body.classList.toggle("sidebar-menu-open", open);
     menuToggle.setAttribute("aria-expanded", String(open));
     menuToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && sidebar.classList.contains("open")) {
-      sidebar.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Abrir menu");
+    menuToggle.textContent = open ? "×" : "☰";
+    if (open) {
+      requestAnimationFrame(() => {
+        (sidebar.querySelector('.nav-item[aria-current="page"]') || sidebar.querySelector(".nav-item"))?.focus({ preventScroll: true });
+      });
+    } else if (restoreToggleFocus) {
       menuToggle.focus();
+    }
+  }
+  menuToggle.addEventListener("click", () => setSidebarOpen(!sidebar.classList.contains("open")));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Tab" && sidebar.classList.contains("open")) {
+      const focusableItems = [...sidebar.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+        .filter((item) => item.getClientRects().length > 0);
+      const firstItem = focusableItems[0];
+      const lastItem = focusableItems[focusableItems.length - 1];
+      if (event.shiftKey && document.activeElement === firstItem) {
+        event.preventDefault();
+        lastItem?.focus();
+      } else if (!event.shiftKey && document.activeElement === lastItem) {
+        event.preventDefault();
+        firstItem?.focus();
+      }
+    }
+    if (event.key === "Escape" && sidebar.classList.contains("open")) {
+      setSidebarOpen(false, true);
     }
   });
   document.addEventListener("click", (event) => {
-    if (window.innerWidth <= 760 && sidebar.classList.contains("open") && !sidebar.contains(event.target) && !menuToggle.contains(event.target)) {
-      sidebar.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-    }
+    if (sidebar.classList.contains("open") && !sidebar.contains(event.target) && !menuToggle.contains(event.target)) setSidebarOpen(false, true);
+  });
+  sidebar.addEventListener("click", (event) => {
+    if (event.target.closest("a.nav-item")) setSidebarOpen(false);
   });
 
   const money = (value) => Number(value).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });

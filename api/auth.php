@@ -30,7 +30,6 @@ try {
                 'name' => $user['full_name'],
                 'email' => $user['email'],
             ],
-            'demo_account' => !empty($_SESSION['demo_account']),
         ]);
     }
 
@@ -51,9 +50,6 @@ try {
         }
         if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 190) {
             api_error('invalid_email', 'Digite um e-mail válido.', 422);
-        }
-        if ($email === 'apresentacao@cashy.example') {
-            api_error('reserved_email', 'Este e-mail está reservado para a conta de apresentação.', 409);
         }
         if (strlen($password) < 8 || strlen($password) > 72) {
             api_error('invalid_password', 'A senha deve ter entre 8 e 72 caracteres.', 422);
