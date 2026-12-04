@@ -92,7 +92,7 @@
         ]);
         data = { exportedAt: new Date().toISOString(), account: { id: user.id, name: user.name, email: user.email }, transactions, goals, profile, education, localData: readLocalData() };
       } else {
-        data = { exportedAt: new Date().toISOString(), scope: "Dados de visitante neste navegador", localData: readLocalData() };
+        data = { exportedAt: new Date().toISOString(), scope: "Dados locais do Cashy neste navegador", localData: readLocalData() };
       }
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8" });
       const url = URL.createObjectURL(blob);

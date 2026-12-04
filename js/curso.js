@@ -9,33 +9,20 @@
     return;
   }
 
-  let loggedIn = false;
   let completed = [];
   let progressError = "";
   let educationState = { states: {}, activity: [], xp: 0, streak: 0 };
   try {
     const session = await CashyAPI.auth.me();
-    loggedIn = Boolean(session.authenticated);
-    if (loggedIn) {
-      educationState = await CashyAPI.education.get();
-      completed = Array.isArray(educationState.completed) ? educationState.completed : [];
-      await CashyAPI.education.open(id);
-    } else {
-      const saved = JSON.parse(localStorage.getItem("cashyAulas:visitante") || "{}");
-      completed = Array.isArray(saved.completed) ? saved.completed : [];
-      educationState = Object.assign(educationState, saved);
-      educationState.states ||= {};
-      educationState.states[id] ||= { last_topic_index: 0, completed_topics: [], quiz_history: [] };
-      educationState.states[id].last_accessed_at = new Date().toISOString();
-      localStorage.setItem("cashyAulas:visitante", JSON.stringify({ ...saved, ...educationState }));
+    if (!session.authenticated) {
+      location.replace("login.html?aviso=login");
+      return;
     }
+    educationState = await CashyAPI.education.get();
+    completed = Array.isArray(educationState.completed) ? educationState.completed : [];
+    await CashyAPI.education.open(id);
   } catch (error) {
     progressError = error.message;
-    try {
-      const saved = JSON.parse(localStorage.getItem("cashyAulas:visitante") || "{}");
-      completed = Array.isArray(saved.completed) ? saved.completed : [];
-      educationState = Object.assign(educationState, saved);
-    } catch (_) {}
   }
 
   const course = courses[index];
@@ -78,16 +65,8 @@
       completeTopic.disabled = true;
       try {
         let savedTopics;
-        if (loggedIn) {
-          const result = await CashyAPI.education.saveTopic(course.id, topicIndex); savedTopics = result.completed_topics;
-          educationState.xp = (await CashyAPI.education.get()).xp;
-        } else {
-          const current = educationState.states[course.id];
-          current.completed_topics = [...new Set([...(current.completed_topics || []), topicIndex])]; current.last_topic_index = topicIndex; current.last_accessed_at = new Date().toISOString();
-          educationState.xp = Number(educationState.xp || 0) + (wasCompleted ? 0 : 5);
-          educationState.activity ||= []; if (!wasCompleted) educationState.activity.unshift({ type: "topic_completed", course_id: course.id, points: 5, created_at: new Date().toISOString() });
-          localStorage.setItem("cashyAulas:visitante", JSON.stringify({ ...educationState, completed })); savedTopics = current.completed_topics;
-        }
+        const result = await CashyAPI.education.saveTopic(course.id, topicIndex); savedTopics = result.completed_topics;
+        educationState.xp = (await CashyAPI.education.get()).xp;
         educationState.states[course.id] ||= {}; educationState.states[course.id].completed_topics = savedTopics; educationState.states[course.id].last_topic_index = topicIndex;
         completeTopic.textContent = "Etapa concluída ✓"; completeTopic.setAttribute("aria-pressed", "true");
         status.textContent = wasCompleted ? "Essa etapa já estava concluída." : "Etapa salva. Você ganhou 5 XP de aprendizagem.";
@@ -199,18 +178,9 @@
     check.disabled = true;
     savingQuiz = true;
     const answers = [...form.querySelectorAll("fieldset")].map((field) => Number(field.querySelector("input:checked")?.value ?? -1));
-    const attempt = { answers, score, total: course.quiz.length, created_at: new Date().toISOString() };
     try {
-      if (loggedIn) {
-        await CashyAPI.education.saveQuiz(course.id, answers, score, course.quiz.length);
-        educationState = await CashyAPI.education.get();
-      } else if (!progressError) {
-        const firstQuiz = !educationState.states[course.id].quiz_history.length;
-        educationState.states[course.id].quiz_history.push(attempt);
-        educationState.activity ||= [];
-        if (firstQuiz) { educationState.xp = Number(educationState.xp || 0) + 10; educationState.activity.unshift({ type: "quiz_completed", course_id: course.id, points: 10, created_at: attempt.created_at }); }
-        localStorage.setItem("cashyAulas:visitante", JSON.stringify({ ...educationState, completed }));
-      } else throw new Error(progressError);
+      await CashyAPI.education.saveQuiz(course.id, answers, score, course.quiz.length);
+      educationState = await CashyAPI.education.get();
       const nextHistory = educationState.states?.[course.id]?.quiz_history || [];
       savedAttempts.splice(0, savedAttempts.length, ...nextHistory);
       renderQuizHistory();
@@ -237,23 +207,10 @@
     if (!passed || savingQuiz || completedAlready()) return;
     completeButton.disabled = true;
     try {
-      if (loggedIn) {
-        await CashyAPI.education.complete(course.id);
-      } else if (!progressError) {
-        const progress = new Set(completed);
-        progress.add(course.id);
-        const alreadyAwarded = educationState.completed_rewards?.includes(course.id);
-        educationState.completed_rewards ||= [];
-        if (!alreadyAwarded) { educationState.completed_rewards.push(course.id); educationState.xp = Number(educationState.xp || 0) + 20; educationState.activity ||= []; educationState.activity.unshift({ type: "course_completed", course_id: course.id, points: 20, created_at: new Date().toISOString() }); }
-        localStorage.setItem("cashyAulas:visitante", JSON.stringify({ ...educationState, completed: [...progress] }));
-      } else {
-        throw new Error(progressError);
-      }
+      await CashyAPI.education.complete(course.id);
       completed = [...new Set([...completed, course.id])];
       completeButton.textContent = "Curso concluído ✓";
-      status.textContent = loggedIn
-        ? "Conclusão salva no banco de dados da sua conta."
-        : "Progresso salvo neste navegador. Volte à trilha para ver seu avanço.";
+      status.textContent = "Conclusão salva no banco de dados da sua conta.";
     } catch (error) {
       completeButton.disabled = false;
       status.textContent = error.message || "Não foi possível salvar seu progresso.";
@@ -271,7 +228,7 @@
     "primeiros-passos": ["planejamento.html", "Monte seu primeiro orçamento", "Leve o que aprendeu sobre renda, despesas e objetivos para a oficina do mês."],
     "orcamento-credito-dividas": ["planejamento.html", "Organize parcelas e compromissos", "Aplique o conteúdo ao seu orçamento e veja o efeito dos compromissos na renda informada."],
     "consumo-objetivos": ["metas.html", "Transforme uma prioridade em meta", "Registre um objetivo e acompanhe o que pretende guardar."],
-    "juros-compostos": ["simulador.html", "Experimente uma hipótese de juros", "Use valores hipotéticos para entender a conta; a simulação não representa uma taxa de mercado."],
+    "juros-compostos": ["calculadoras.html#simulador", "Experimente uma hipótese de juros", "Use valores hipotéticos para entender a conta; a simulação não representa uma taxa de mercado."],
     "entendendo-investimentos": ["biblioteca.html", "Consulte os conceitos", "Revise termos e fontes oficiais enquanto estuda os diferentes tipos de investimento."],
     "aprenda-escolher": ["biblioteca.html", "Revise os termos e as fontes", "Consulte definições e materiais oficiais para continuar estudando."],
     "renda-fixa": ["biblioteca.html", "Consulte os termos financeiros", "Confira conceitos e materiais oficiais antes de comparar características."],

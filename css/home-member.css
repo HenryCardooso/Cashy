@@ -1,6 +1,6 @@
 .home-page.home-auth-loading #conteudo { visibility: hidden; }
 .home-page [hidden] { display: none !important; }
-.home-page.authenticated-home [data-guest-home] { display: none !important; }
+.home-page.authenticated-home [data-public-home] { display: none !important; }
 .home-page .home-access-note { margin-top: -12px; color: var(--ds-muted, #a7aec6); font-size: .9rem; }
 
 .member-home {

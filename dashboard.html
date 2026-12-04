@@ -11,10 +11,12 @@
     <link rel="stylesheet" href="css/accessibility.css?v=3" />
     <link rel="stylesheet" href="css/chatbot.css?v=5" />
       <link rel="stylesheet" href="css/theme.css">
-    <link rel="stylesheet" href="css/product-polish.css?v=32">
+    <link rel="stylesheet" href="css/product-polish.css?v=34">
+    <link rel="stylesheet" href="css/relatorios.css?v=4">
     <script>try{document.documentElement.dataset.theme=localStorage.getItem("cashyTema")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
     <script src="js/theme.js?v=3" defer></script>
     <link rel="stylesheet" href="css/visual-refresh.css?v=10" />
+    <link rel="stylesheet" href="css/visual-finish.css?v=2" />
     <script src="js/motion.js?v=2" defer></script>
 </head>
   <body class="overview-page">
@@ -22,22 +24,21 @@
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="dashboard.html"><img src="images/logo.png" alt="Cashy" /></a>
       <span class="side-label">MENU PRINCIPAL</span>
-      <nav aria-label="Menu principal">
-  <a class="nav-item selected" aria-current="page" href="dashboard.html"><span aria-hidden="true">▦</span> Visão geral</a>
-  <a class="nav-item "  href="movimentacoes.html"><span aria-hidden="true">↕</span> Movimentações</a>
-  <a class="nav-item "  href="metas.html"><span aria-hidden="true">◎</span> Minhas metas</a>
-  <a class="nav-item "  href="relatorios.html"><span aria-hidden="true">▤</span> Relatórios</a>
-  <a class="nav-item "  href="perfil.html"><span aria-hidden="true">◉</span> Perfil e configurações</a>
+<nav aria-label="Menu principal">
+  <a class="nav-item selected" aria-current="page" href="dashboard.html"><span aria-hidden="true">▦</span> Painel e relatórios</a>
+  <a class="nav-item" href="movimentacoes.html"><span aria-hidden="true">↕</span> Movimentações</a>
+  <a class="nav-item" href="metas.html"><span aria-hidden="true">◎</span> Minhas metas</a>
+  <a class="nav-item" href="perfil.html"><span aria-hidden="true">◉</span> Perfil e configurações</a>
 </nav>
-            <span class="side-label education-side-label">EDUCAÇÃO FINANCEIRA</span>
-      <nav class="education-nav" aria-label="Educação financeira">
+<span class="side-label education-side-label">EDUCAÇÃO FINANCEIRA</span>
+<nav class="education-nav" aria-label="Educação financeira">
   <a class="nav-item" href="educacao.html"><span aria-hidden="true">↗</span> Aprender</a>
-  <a class="nav-item" href="planejamento.html"><span aria-hidden="true">◌</span> Planejar orçamento</a>
-  <a class="nav-item" href="reserva.html"><span aria-hidden="true">○</span> Reserva de emergência</a>
-  <a class="nav-item" href="calculadoras.html"><span aria-hidden="true">∑</span> Calculadoras</a>
+  <a class="nav-item" href="planejamento.html"><span aria-hidden="true">◌</span> Planejar orçamento e reserva</a>
+  
+  <a class="nav-item" href="calculadoras.html"><span aria-hidden="true">∑</span> Calculadoras e simuladores</a>
   <a class="nav-item" href="diagnostico.html"><span aria-hidden="true">◎</span> Meu ponto de partida</a>
   <a class="nav-item" href="praticar.html"><span aria-hidden="true">✓</span> Praticar</a>
-  <a class="nav-item" href="simulador.html"><span aria-hidden="true">∿</span> Simular</a>
+  
   <a class="nav-item" href="biblioteca.html"><span aria-hidden="true">⌕</span> Consultar</a>
   <a class="nav-item" href="empresas.html"><span aria-hidden="true">▧</span> Cashy Empresas</a>
 </nav>
@@ -57,9 +58,10 @@
       </header>
 
       <div class="content">
-        <section class="welcome">
+        <section class="welcome" id="painel">
           <div><span class="eyebrow">SEU PRIMEIRO PASSO</span><h1><span id="greeting">Olá</span>, <span id="welcomeName">pessoa</span> 👋</h1><p>Sem pressa: entenda seu dinheiro e aprenda uma coisa de cada vez.</p></div>
         </section>
+        <nav class="dashboard-section-nav" aria-label="Seções do painel"><a href="#painel">Visão geral</a><a href="#relatorios">Relatórios financeiros</a></nav>
 
         <section class="starter-path panel" aria-labelledby="starterPathTitle">
           <div class="starter-path-heading"><div><span class="eyebrow">COMECE PELO BÁSICO</span><h2 id="starterPathTitle">Seu caminho para organizar o dinheiro</h2><p>Uma etapa por vez, com os valores e prioridades da sua realidade.</p></div><strong id="starterPathProgress" aria-live="polite">0 de 4 etapas iniciadas</strong></div>
@@ -108,11 +110,17 @@
         </section>
           </div>
         </details>
+        <section class="reports-content" id="relatorios" aria-labelledby="reportsTitle">
+          <div class="reports-heading"><div><span class="eyebrow">SEUS REGISTROS, EM CONTEXTO</span><h2 id="reportsTitle">Relatórios financeiros</h2><p>Compare os últimos meses e veja como suas despesas se distribuem por categoria.</p></div><label for="reportMonth">Mês analisado<input type="month" id="reportMonth"></label></div>
+          <p id="reportStatus" class="report-status" role="status" aria-live="polite">Carregando seus registros…</p>
+          <section id="reportView" hidden><section class="report-comparison" id="reportComparison" aria-live="polite" aria-label="Comparação com o mês anterior"></section><div class="report-columns"><section class="report-panel"><div class="report-panel-heading"><div><span class="eyebrow">ÚLTIMOS SEIS MESES</span><h3>Receitas e despesas</h3></div></div><div id="reportTrend" class="report-trend" role="list" aria-label="Comparativo mensal"></div><div class="report-legend"><span><i class="legend-income"></i> Receitas</span><span><i class="legend-expense"></i> Despesas</span></div></section><section class="report-panel"><div class="report-panel-heading"><div><span class="eyebrow">MÊS SELECIONADO</span><h3>Despesas por categoria</h3></div></div><div id="reportCategories" class="report-categories"></div></section></div><button id="exportReport" class="outline-button" type="button">Baixar dados do período (CSV)</button></section>
+          <footer class="report-privacy-note">O Cashy exibe apenas os registros associados à sua conta. Categorias seguem os nomes que você cadastrou; os gráficos não preveem gastos futuros nem representam aconselhamento.</footer>
+        </section>
         <footer>Os totais consideram apenas as informações que você cadastrou na sua conta. O conteúdo é educativo e não é recomendação de investimento.</footer>
       </div>
     </main>
     <dialog class="cashy-dialog" id="dialogo" aria-labelledby="dialogoTitulo"><div class="dialog-shell"><button class="dialog-close" id="fecharDialogo" type="button" aria-label="Fechar">×</button><span class="eyebrow" id="dialogoTag">CASHY</span><h2 id="dialogoTitulo"></h2><div id="dialogoConteudo"></div></div></dialog>
-    <script src="js/api.js?v=8"></script><script src="js/cursos-data.js?v=2"></script><script src="js/dashboard.js?v=10"></script><script src="js/chatbot.js?v=7"></script>
-  <script src="js/tour.js?v=7"></script></body>
+    <script src="js/api.js?v=8"></script><script src="js/cursos-data.js?v=2"></script><script src="js/dashboard.js?v=13"></script><script src="js/relatorios.js?v=4"></script><script src="js/chatbot.js?v=7"></script>
+  <script src="js/tour.js?v=8"></script></body>
 </html>
 

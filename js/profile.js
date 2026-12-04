@@ -4,6 +4,25 @@
   const status = document.getElementById("profileStatus");
   const sidebar = document.getElementById("sidebar");
   const menu = document.getElementById("menuToggle");
+  if (sidebar && menu) {
+    const setSidebarOpen = (open) => {
+      sidebar.classList.toggle("open", open);
+      document.body.classList.toggle("sidebar-menu-open", open);
+      menu.setAttribute("aria-expanded", String(open));
+      menu.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+      menu.textContent = open ? "×" : "☰";
+    };
+    menu.addEventListener("click", () => setSidebarOpen(!sidebar.classList.contains("open")));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && sidebar.classList.contains("open")) {
+        setSidebarOpen(false);
+        menu.focus();
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (window.innerWidth <= 760 && sidebar.classList.contains("open") && !sidebar.contains(event.target) && !menu.contains(event.target)) setSidebarOpen(false);
+    });
+  }
   const dialog = document.getElementById("deleteAccountDialog");
   const moneyDate = (value) => new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date(String(value).replace(" ", "T")));
   const courses = window.CASHY_CURSOS || [];
@@ -26,9 +45,6 @@
     renderAvatar();
     renderCourses(education);
     document.getElementById("logout").addEventListener("click", async function () { this.disabled = true; try { await CashyAPI.auth.logout(); } finally { location.replace("login.html"); } });
-    menu.addEventListener("click", () => { const open = sidebar.classList.toggle("open"); menu.setAttribute("aria-expanded", String(open)); menu.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu"); });
-    document.addEventListener("keydown", (event) => { if (event.key === "Escape" && sidebar.classList.contains("open")) { sidebar.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); menu.focus(); } });
-
     function renderAvatar() {
       const icon = icons[document.getElementById("avatarKey").value] || icons.leaf;
       const color = document.getElementById("avatarColor").value;

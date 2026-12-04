@@ -1,27 +1,20 @@
 (async function(){
  "use strict";
- let session={authenticated:false}, educationState={checklist:[]};
- try{session=await CashyAPI.auth.me();if(session.authenticated)educationState=await CashyAPI.education.get()}catch(_){}
- const loggedIn=Boolean(session.authenticated);const checklistKey="cashyChecklist:visitante";
+ let session;
+ try{session=await CashyAPI.auth.me()}catch(error){document.getElementById("checklistStatus").textContent=error.message||"Não foi possível confirmar sua conta. Confira a conexão e tente novamente.";return;}
+ if(!session.authenticated){location.replace("login.html?aviso=login");return;}
+ let educationState={checklist:[]}, checklistLoadError="";
+ try{educationState=await CashyAPI.education.get()}catch(error){checklistLoadError=error.message||"Não foi possível carregar seu checklist.";}
   const checklist = document.getElementById("investmentChecklist");
   const checklistStatus = document.getElementById("checklistStatus");
   const checklistItems = [...checklist.querySelectorAll('input[name="check"]')];
-  if (loggedIn && Array.isArray(educationState.checklist)) {
+  if (Array.isArray(educationState.checklist)) {
     checklistItems.forEach((item, index) => { item.checked = educationState.checklist[index] === true; });
-  } else if (!loggedIn) {
-    try {
-      const saved = JSON.parse(localStorage.getItem(checklistKey) || "[]");
-      if (Array.isArray(saved)) checklistItems.forEach((item, index) => { item.checked = saved[index] === true; });
-    } catch (_) {}
   }
   async function persistChecklist() {
     const values = checklistItems.map((item) => item.checked);
-    if (loggedIn) {
-      await CashyAPI.education.saveChecklist(values);
-      educationState.checklist = values;
-    } else {
-      localStorage.setItem(checklistKey, JSON.stringify(values));
-    }
+    await CashyAPI.education.saveChecklist(values);
+    educationState.checklist = values;
   }
   function updateChecklist(save) {
     const reviewed = checklistItems.filter((item) => item.checked).length;
@@ -39,16 +32,13 @@
   checklist.addEventListener("reset", (event) => {
     event.preventDefault();
     checklistItems.forEach((item) => { item.checked = false; });
-    if (loggedIn) {
-      persistChecklist().catch(() => {
-        checklistStatus.textContent = "Não foi possível atualizar o checklist. Confira a conexão com o servidor.";
-      });
-    } else {
-      try { localStorage.removeItem(checklistKey); } catch (_) {}
-    }
+    persistChecklist().catch(() => {
+      checklistStatus.textContent = "Não foi possível atualizar o checklist. Confira a conexão com o servidor.";
+    });
     updateChecklist(false);
   });
   updateChecklist(false);
+  if (checklistLoadError) checklistStatus.textContent = checklistLoadError;
 
   const challengeList = document.getElementById("challengeList");
   if (challengeList) {

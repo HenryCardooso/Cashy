@@ -7,7 +7,7 @@
     tracking: ["Organize seus registros", "Comece observando entradas e saídas e depois ajuste seu orçamento com valores que você conhece.", "planejamento.html"],
     budget: ["Monte um plano para o mês", "A oficina permite distribuir valores por categoria e revisar o que ficou sem destino.", "planejamento.html"],
     debt: ["Entenda crédito e dívidas", "Estude fatura, encargos, custo total, renegociação e comparação de parcelas.", "curso.html?id=orcamento-credito-dividas"],
-    reserve: ["Planeje uma reserva", "Estime um objetivo a partir de despesas essenciais e escolha um prazo ajustável.", "reserva.html"],
+    reserve: ["Planeje uma reserva", "Estime um objetivo a partir de despesas essenciais e escolha um prazo ajustável.", "planejamento.html#reserva"],
     goals: ["Defina um objetivo acompanhável", "Crie uma meta com um valor e um prazo que façam sentido para sua realidade.", "metas.html"],
     interest: ["Explore juros e inflação", "Compare cálculos hipotéticos e veja como taxas alteram valores ao longo do tempo.", "calculadoras.html"]
   };

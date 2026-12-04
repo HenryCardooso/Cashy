@@ -67,8 +67,8 @@
     const authenticated = Boolean(user);
     document.body.classList.toggle("authenticated-home", authenticated);
     document.body.classList.remove("home-auth-loading");
-    document.querySelectorAll("[data-guest-home]").forEach((section) => { section.hidden = authenticated; });
-    document.querySelectorAll("[data-home-guest]").forEach((link) => { link.hidden = authenticated; });
+    document.querySelectorAll("[data-public-home]").forEach((section) => { section.hidden = authenticated; });
+    document.querySelectorAll("[data-home-public]").forEach((link) => { link.hidden = authenticated; });
     document.querySelectorAll("[data-home-member]").forEach((link) => { link.hidden = !authenticated; });
     const memberHome = document.getElementById("memberHome");
     if (memberHome) memberHome.hidden = !authenticated;

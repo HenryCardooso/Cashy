@@ -31,14 +31,19 @@
     const exampleText = document.createElement("p"); exampleText.className = "term-example"; exampleText.textContent = example;
     card.append(heading, paragraph, exampleText); termGrid.append(card);
   });
-  const search = document.getElementById("termSearch");
   function normalize(text) { return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR").trim(); }
-  search.addEventListener("input", () => {
-    const query = normalize(search.value); let visible = 0;
+  const initialTerm = new URLSearchParams(window.location.search).get("termo");
+  if (initialTerm) {
+    const query = normalize(initialTerm); let visible = 0;
     document.querySelectorAll(".term-card").forEach((card) => {
-      const show = normalize(card.dataset.search).includes(query); card.hidden = !show; if (show) visible += 1;
+      const title = normalize(card.querySelector("h3")?.textContent || "");
+      const show = title === query; card.hidden = !show; if (show) visible += 1;
     });
-    document.getElementById("searchCount").textContent = query ? visible + (visible === 1 ? " termo encontrado." : " termos encontrados.") : "";
-  });
+    document.getElementById("searchCount").textContent = visible
+      ? "Termo aberto pela busca: " + initialTerm + "."
+      : "Não encontramos “" + initialTerm + "” no dicionário.";
+  } else {
+    document.getElementById("searchCount").textContent = terms.length + " termos financeiros.";
+  }
 
 })();

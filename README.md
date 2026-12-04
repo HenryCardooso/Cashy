@@ -54,7 +54,7 @@ Para encerrar o servidor PHP iniciado no terminal, pressione Ctrl+C.
 
 As tabelas financeiras e educativas usam o identificador da conta e são apagadas junto com ela. Consultas PHP usam parâmetros preparados e as rotas de gravação exigem uma sessão autenticada e token CSRF. O login limita a cinco falhas por combinação de origem/e-mail e 30 falhas por origem em uma janela de 15 minutos; o bloqueio temporário dura 15 minutos. O IP vem de `REMOTE_ADDR` e cabeçalhos de proxy são ignorados. Atrás de um proxy reverso, clientes podem compartilhar o limite; configure proxies confiáveis antes de alterar essa regra e não aceite `X-Forwarded-For` arbitrário. A opção “Manter conectado neste dispositivo” vem marcada e pode manter o cookie por até 30 dias; desmarcada, vale só pela sessão do navegador.
 
-A preferência de tema, planos de orçamento e reserva, progresso de visitante, desafios e estado do tour ficam no armazenamento local deste navegador. Avatar, preferências de perfil e progresso de pessoa conectada ficam no banco; o lembrete configurado é exibido dentro do painel Cashy. E-mail e notificações push ainda não estão configurados. Os cadastros antigos armazenados no navegador não são importados para o MySQL.
+A preferência de tema, planos de orçamento e reserva, desafios e estado do tour ficam no armazenamento local deste navegador. Avatar, preferências de perfil e progresso de pessoa conectada ficam no banco; o lembrete configurado é exibido dentro do painel Cashy. E-mail e notificações push ainda não estão configurados. Os cadastros antigos armazenados no navegador não são importados para o MySQL.
 
 ## Recuperação de senha
 

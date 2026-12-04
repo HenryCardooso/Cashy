@@ -46,6 +46,23 @@
     form.addEventListener("change", () => { delete resultValues[key]; document.getElementById("result" + key).textContent = ""; renderComparison(); });
   });
 
+  const fixedIncomePreset = document.getElementById("loadFixedIncomeExample");
+  if (fixedIncomePreset) {
+    fixedIncomePreset.addEventListener("click", () => {
+      const form = document.getElementById("scenarioA");
+      form.elements.initial.value = "1000";
+      form.elements.monthly.value = "0";
+      form.elements.term.value = "12";
+      form.elements.unit.value = "months";
+      form.elements.rate.value = "8";
+      form.elements.label.value = "Renda fixa hipotética";
+      form.dispatchEvent(new Event("input", { bubbles: true }));
+      form.requestSubmit();
+      document.getElementById("fixedIncomePresetStatus").textContent = "Exemplo carregado e calculado no cenário A. Preencha o cenário B para comparar outra hipótese.";
+      document.getElementById("scenarioB").elements.initial.focus({ preventScroll: true });
+    });
+  }
+
   const portfolioForm = document.getElementById("portfolioForm");
   if (portfolioForm) {
     const portfolioResult = document.getElementById("portfolioResult");

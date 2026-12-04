@@ -13,6 +13,7 @@
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("cashyTema")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
   <script src="js/theme.js?v=3" defer></script>
     <link rel="stylesheet" href="css/visual-refresh.css?v=10" />
+    <link rel="stylesheet" href="css/visual-finish.css?v=2" />
     <script src="js/motion.js?v=2" defer></script>
 </head>
 <body data-legal="privacy">
@@ -32,7 +33,7 @@
         <li>Movimentações e metas financeiras associadas ao identificador da conta.</li>
         <li>Etapas acessadas e concluídas nos cursos, respostas recentes dos quizzes, checklist educativo, atividade de aprendizagem e XP associado à conta.</li>
         <li>Nome de exibição, avatar escolhido e preferência do lembrete de estudos dentro do Cashy.</li>
-        <li>Planos de orçamento e reserva, progresso de visitante, desafios, etapas do tour e preferência de tema podem ficar no armazenamento local deste navegador; não são enviados ao banco nem sincronizados com a conta.</li>
+        <li>Planos de orçamento e reserva, desafios, etapas do tour e preferência de tema podem ficar no armazenamento local deste navegador; não são enviados ao banco nem sincronizados com a conta.</li>
         <li>Uma sessão PHP protegida por cookie para manter o acesso enquanto você usa o site.</li>
         <li>Para limitar tentativas repetidas de login, o servidor guarda contadores e hashes do endereço de origem e da combinação endereço/e-mail. O endereço e o e-mail não são gravados em texto puro nessa tabela; hash não é criptografia nem anonimização.</li>
       </ul>
@@ -55,8 +56,8 @@
       <p>Na página de privacidade, você pode baixar os dados disponíveis em JSON ou apagar a conta conectada e os dados locais deste navegador. Esses recursos não apagam eventuais cópias de segurança feitas pelo administrador, cujos prazos não são definidos pelo projeto. O repositório não identifica o responsável pelo tratamento nem configura um canal para pedidos de correção, informação ou contato. Antes de disponibilizar publicamente, identifique esse responsável e um canal de contato e defina prazos de retenção para logs e cópias de segurança.</p>
 
       <h2>Como apagar seus dados</h2>
-      <p>Entre na conta que deseja apagar e use o botão abaixo. Para uma conta, confirme com sua senha atual. A remoção apaga perfil, movimentações, metas, configurações, progresso, respostas dos quizzes, XP e checklist associados no banco, além dos dados locais do Cashy neste navegador. Sem login, o botão apaga os dados locais e as preferências do Cashy deste navegador. A remoção não alcança cópias de segurança mantidas separadamente pelo administrador.</p>
-      <section class="privacy-export" aria-labelledby="exportHeading"><h2 id="exportHeading">Baixar uma cópia dos seus dados</h2><p>Exporta os dados da sua conta em JSON ou, sem login, o progresso e o plano guardados neste navegador.</p><button class="export-button" id="exportData" type="button">Carregando…</button><p class="status-message" id="exportStatus" role="status" aria-live="polite"></p></section><section class="danger-zone" aria-labelledby="deleteHeading">
+      <p>Entre na conta que deseja apagar e use o botão abaixo. Para uma conta, confirme com sua senha atual. A remoção apaga perfil, movimentações, metas, configurações, progresso, respostas dos quizzes, XP e checklist associados no banco, além dos dados locais do Cashy neste navegador. A página também permite apagar os dados locais e as preferências do Cashy neste navegador. A remoção não alcança cópias de segurança mantidas separadamente pelo administrador.</p>
+      <section class="privacy-export" aria-labelledby="exportHeading"><h2 id="exportHeading">Baixar uma cópia dos seus dados</h2><p>Com a conta conectada, exporta os dados da conta e os dados locais deste navegador. Sem uma conta conectada, exporta somente os dados locais.</p><button class="export-button" id="exportData" type="button">Carregando…</button><p class="status-message" id="exportStatus" role="status" aria-live="polite"></p></section><section class="danger-zone" aria-labelledby="deleteHeading">
         <h2 id="deleteHeading">Apagar dados do Cashy</h2>
         <p>Essa ação não pode ser desfeita.</p>
         <button class="delete-button" id="deleteData" type="button">Carregando…</button>

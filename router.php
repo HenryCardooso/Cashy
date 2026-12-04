@@ -15,4 +15,21 @@ if (in_array($page, $protectedPages, true)) {
     require __DIR__ . '/api/page-router.php';
 }
 
+$documentRoot = realpath(__DIR__);
+$requestedFile = $documentRoot === false
+    ? false
+    : realpath($documentRoot . DIRECTORY_SEPARATOR . ltrim(str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $path), DIRECTORY_SEPARATOR));
+$rootPrefix = $documentRoot === false
+    ? ''
+    : rtrim($documentRoot, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
+$isInsideDocumentRoot = $requestedFile !== false
+    && ($requestedFile === $documentRoot
+        || strncasecmp($requestedFile, $rootPrefix, strlen($rootPrefix)) === 0);
+
+if (!$isInsideDocumentRoot) {
+    http_response_code(404);
+    header('Content-Type: text/plain; charset=utf-8');
+    exit('Página não encontrada.');
+}
+
 return false;

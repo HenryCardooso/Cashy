@@ -2435,6 +2435,10 @@ a:hover { color: var(--ds-accent-strong); }
 .home-page .investment h2 { margin: 15px 0; font-size: clamp(32px, 4vw, 48px); }
 .home-page .investment-button { margin-top: 12px; }
 .home-page .beginner-glossary { border: 0; border-top: 1px solid var(--ds-line); border-radius: 0; background: transparent; box-shadow: none; }
+.home-page a.beginner-glossary { display: block; color: var(--ds-text); text-decoration: none; transition: color .18s ease; }
+.home-page a.beginner-glossary:hover strong, .home-page a.beginner-glossary:focus-visible strong { color: var(--ds-accent-strong); text-decoration: underline; text-underline-offset: .2em; }
+.home-page .beginner-glossary p { color: var(--ds-muted); }
+.home-page .beginner-glossary > strong { color: var(--ds-accent-strong); }
 .home-page .beginner-glossary dl > div { padding: 15px 0; border-bottom: 1px solid var(--ds-line); }
 .home-page .beginner-glossary dt { color: var(--ds-text); font: 600 1.2rem Georgia, serif; }
 .home-page .beginner-glossary dd { color: var(--ds-muted); }

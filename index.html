@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="css/accessibility.css?v=3" />
     <link rel="stylesheet" href="css/chatbot.css?v=5" />
     <link rel="stylesheet" href="css/theme.css" />
-    <link rel="stylesheet" href="css/product-polish.css?v=32" />
+    <link rel="stylesheet" href="css/product-polish.css?v=35" />
     <link rel="stylesheet" href="css/home-member.css?v=1" />
     <script>
       try {
@@ -28,6 +28,7 @@
     </script>
     <script src="js/theme.js?v=3" defer></script>
       <link rel="stylesheet" href="css/visual-refresh.css?v=10" />
+    <link rel="stylesheet" href="css/visual-finish.css?v=2" />
     <script src="js/motion.js?v=2" defer></script>
 </head>
 
@@ -41,11 +42,11 @@
       </a>
 
       <nav class="nav" id="nav" aria-label="Navegação principal">
-        <a href="#recursos" data-home-guest>Recursos</a>
-        <a href="#como-funciona" data-home-guest>Como funciona</a>
-        <a href="educacao.html" data-home-guest>Educação financeira</a>
-        <a href="empresas.html" data-home-guest>Cashy Empresas</a>
-        <a href="#sobre" data-home-guest>Sobre</a>
+        <a href="#recursos" data-home-public>Recursos</a>
+        <a href="#como-funciona" data-home-public>Como funciona</a>
+        <a href="educacao.html" data-home-public>Educação financeira</a>
+        <a href="empresas.html" data-home-public>Cashy Empresas</a>
+        <a href="#sobre" data-home-public>Sobre</a>
         <a href="dashboard.html" data-home-member hidden>Meu espaço</a>
         <a href="#memberHome" data-home-member hidden>Recursos</a>
         <a href="educacao.html" data-home-member hidden>Aprender</a>
@@ -79,7 +80,7 @@
     <!-- CONTEÚDO PRINCIPAL -->
     <main id="conteudo" tabindex="-1">
       <!-- HERO -->
-      <section class="hero" data-guest-home>
+      <section class="hero" data-public-home>
         <div class="hero-content">
           <span class="eyebrow">Educação financeira para a vida real</span>
 
@@ -140,7 +141,7 @@
             Olá, <span id="memberFirstName">pessoa</span>.
           </h1>
           <p>
-            Continue de onde parou ou escolha uma área para seguir no seu ritmo.
+            Abra o painel da sua conta ou escolha uma área para seguir no seu ritmo.
           </p>
           <a class="btn btn-green btn-large" href="dashboard.html"
             >Abrir meu painel <span aria-hidden="true">→</span></a
@@ -156,52 +157,27 @@
             ><small>Cursos e progresso de estudo</small></a
           >
           <a class="member-home-card" href="planejamento.html"
-            ><span aria-hidden="true">◌</span><strong>Planejar orçamento</strong
-            ><small>Organize renda e despesas</small></a
-          >
-          <a class="member-home-card" href="movimentacoes.html"
-            ><span aria-hidden="true">↕</span><strong>Movimentações</strong
-            ><small>Registre entradas e saídas</small></a
-          >
-          <a class="member-home-card" href="metas.html"
-            ><span aria-hidden="true">◎</span><strong>Minhas metas</strong
-            ><small>Acompanhe seus objetivos</small></a
-          >
-          <a class="member-home-card" href="relatorios.html"
-            ><span aria-hidden="true">▤</span><strong>Relatórios</strong
-            ><small>Veja seus registros em contexto</small></a
-          >
-          <a class="member-home-card" href="reserva.html"
-            ><span aria-hidden="true">○</span><strong>Reserva</strong
-            ><small>Planeje uma meta para imprevistos</small></a
+            ><span aria-hidden="true">◌</span><strong>Orçamento e reserva</strong
+            ><small>Planeje o mês e sua proteção para imprevistos</small></a
           >
           <a class="member-home-card" href="calculadoras.html"
-            ><span aria-hidden="true">∑</span><strong>Calculadoras</strong
-            ><small>Explore números e hipóteses</small></a
+            ><span aria-hidden="true">∑</span><strong>Calculadoras e simuladores</strong
+            ><small>Explore cálculos, cenários e carteira de estudo</small></a
           >
           <a class="member-home-card" href="praticar.html"
             ><span aria-hidden="true">✓</span><strong>Praticar</strong
             ><small>Atividades e exercícios</small></a
           >
-          <a class="member-home-card" href="simulador.html"
-            ><span aria-hidden="true">∿</span><strong>Simular</strong
-            ><small>Compare cenários hipotéticos</small></a
-          >
           <a class="member-home-card" href="biblioteca.html"
             ><span aria-hidden="true">⌕</span><strong>Consultar</strong
             ><small>Conceitos e fontes oficiais</small></a
-          >
-          <a class="member-home-card" href="diagnostico.html"
-            ><span aria-hidden="true">◎</span
-            ><strong>Meu ponto de partida</strong
-            ><small>Receba sugestões de estudo</small></a
           >
         </div>
       </section>
 
       <aside
         class="home-feature-story"
-        data-guest-home
+        data-public-home
         aria-labelledby="homeStoryTitle"
       >
         <span class="eyebrow">Curso em destaque</span>
@@ -215,27 +191,8 @@
         >
       </aside>
 
-      <!-- ESTATÍSTICAS -->
-      <section
-        class="stats"
-        data-guest-home
-        aria-label="O que você encontra no Cashy"
-      >
-        <div>
-          <strong>Aprender</strong><span>Trilhas do básico em diante</span>
-        </div>
-        <div>
-          <strong>Praticar</strong
-          ><span>Exercícios e cenários hipotéticos</span>
-        </div>
-        <div>
-          <strong>Consultar</strong
-          ><span>Conceitos e fontes para pesquisar</span>
-        </div>
-      </section>
-
       <!-- RECURSOS -->
-      <section class="section" id="recursos" data-guest-home>
+      <section class="section" id="recursos" data-public-home>
         <div class="section-heading">
           <h2>Escolha por onde começar</h2>
 
@@ -270,7 +227,7 @@
             <div class="feature-icon" aria-hidden="true">◎</div>
             <h3>Calcular</h3>
             <p>
-              Explore juros, inflação, parcelas e reserva com valores que você
+              Explore juros, inflação, parcelas e simulações com valores que você
               informa.
             </p>
             <a href="calculadoras.html">Ver ferramentas →</a>
@@ -288,7 +245,7 @@
       </section>
 
       <!-- COMO FUNCIONA -->
-      <section class="section dark-section" id="como-funciona" data-guest-home>
+      <section class="section dark-section" id="como-funciona" data-public-home>
         <div class="section-heading center">
           <span class="eyebrow">Como funciona</span>
 
@@ -328,7 +285,7 @@
       </section>
 
       <!-- INVESTIMENTOS -->
-      <section class="investment section" id="investimentos" data-guest-home>
+      <section class="investment section" id="investimentos" data-public-home>
         <div>
           <span class="eyebrow">Antes de escolher</span>
 
@@ -344,51 +301,27 @@
           </a>
         </div>
 
-        <div class="allocation beginner-glossary">
+        <a class="allocation beginner-glossary" href="biblioteca.html#dicionario">
           <div class="allocation-head">
-            <span>Palavras que você pode encontrar</span>
+            <span>Dicionário financeiro</span>
           </div>
-          <dl>
-            <div>
-              <dt>Renda fixa</dt>
-              <dd>
-                Uma modalidade em que as regras de rendimento são definidas na
-                aplicação.
-              </dd>
-            </div>
-            <div>
-              <dt>Fundos</dt>
-              <dd>
-                Investimentos que reúnem recursos de várias pessoas em uma
-                carteira.
-              </dd>
-            </div>
-            <div>
-              <dt>Ações</dt>
-              <dd>Pequenas partes do capital de uma empresa.</dd>
-            </div>
-          </dl>
-          <small
-            >Os conceitos são introdutórios. Cada investimento tem riscos e
-            regras próprios.</small
-          >
-        </div>
+          <p>Consulte definições simples e exemplos de termos financeiros.</p>
+          <strong>Pesquisar conceitos →</strong>
+        </a>
       </section>
 
       <!-- CTA -->
-      <section class="cta" id="sobre" data-guest-home>
+      <section class="cta" id="sobre" data-public-home>
         <div>
           <span class="eyebrow">Continue no seu ritmo</span>
 
           <h2>Um tema de cada vez já é um começo.</h2>
 
-          <p>
-            Explore a trilha e escolha a próxima pergunta que quer responder.
-          </p>
+          <p>Encontre conceitos e referências para continuar sua pesquisa.</p>
         </div>
 
-        <a id="homeFinalAction" href="educacao.html" class="btn btn-light"
-          >Explorar os cursos →</a
+        <a id="homeFinalAction" href="biblioteca.html#fontes" class="btn btn-light"
+          >Consultar fontes oficiais →</a
         >
       </section>
     </main>

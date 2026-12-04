@@ -1,0 +1,15 @@
+.page-section-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;border:0}
+.page-section-nav a{display:inline-flex;align-items:center;min-height:36px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;color:var(--text);background:var(--surface);font-size:12px;font-weight:650;text-decoration:none;transition:border-color .18s ease,background .18s ease}
+.page-section-nav a:hover,.page-section-nav a:focus-visible{border-color:var(--lime);background:var(--green);outline:none}
+.merged-page-intro{max-width:790px;margin:12px 0 24px}
+.merged-page-intro h1{margin:8px 0;font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.045em}
+.merged-page-intro p{max-width:680px;margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+.merged-tool-section{margin-top:34px;padding-top:12px;border-top:1px solid var(--line)}
+.merged-tool-section .reserve-hero{padding-top:22px}
+.calculators-main .calculator-grid{scroll-margin-top:24px}
+.calculators-main .simulator-section,.calculators-main .portfolio-simulator{scroll-margin-top:24px}
+.calculator-note{margin-top:24px}
+@media(max-width:600px){.page-section-nav{gap:6px;margin-bottom:16px}.page-section-nav a{min-height:34px;padding:7px 10px;font-size:11px}.merged-tool-section{margin-top:25px}}
+.scenario-presets{display:flex;align-items:center;gap:14px;margin:0 0 15px;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+.scenario-presets p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+@media(max-width:600px){.scenario-presets{align-items:flex-start;flex-direction:column;gap:8px}.scenario-presets .outline-button{width:100%}}

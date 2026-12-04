@@ -8,13 +8,13 @@
     ["Página inicial", "começar Cashy educação financeira", "index.html"],
     ["Cursos de educação financeira", "trilha aprender nível iniciante intermediário avançado XP", "educacao.html#trilha"],
     ["Planejar orçamento", "renda despesas orçamento categorias receitas gastos", "planejamento.html"],
-    ["Reserva e metas", "reserva emergência objetivo guardar prazo", "reserva.html"],
+    ["Reserva e metas", "reserva emergência objetivo guardar prazo", "planejamento.html#reserva"],
     ["Calculadoras financeiras", "juros compostos inflação parcelamento dívida renda fixa taxa", "calculadoras.html"],
-    ["Simulador e carteira fictícia", "comparar cenários investimentos carteira renda fixa fundos ações hipóteses", "simulador.html"],
+    ["Simulador e carteira fictícia", "comparar cenários investimentos carteira renda fixa fundos ações hipóteses", "calculadoras.html#simulador"],
     ["Praticar conceitos", "quiz exercícios checklist teste conhecimento", "praticar.html"],
     ["Movimentações", "entradas saídas transações despesas receitas", "movimentacoes.html"],
     ["Minhas metas", "objetivos progresso valor guardado", "metas.html"],
-    ["Relatórios", "gráfico resumo financeiro entradas despesas", "relatorios.html"],
+    ["Relatórios", "gráfico resumo financeiro entradas despesas", "dashboard.html#relatorios"],
     ["Meu perfil", "preferências dados senha avatar", "perfil.html"],
     ["Diagnóstico financeiro", "ponto de partida perguntas situação", "diagnostico.html"],
     ["Privacidade e dados", "exportar apagar dados conta segurança", "privacidade.html"],
@@ -27,7 +27,7 @@
   document.querySelectorAll(".term-card").forEach((card) => {
     const title = card.querySelector("h3")?.textContent?.trim();
     const description = [...card.querySelectorAll("p")].map((paragraph) => paragraph.textContent).join(" ");
-    if (title) entries.push({ title, description, href: "biblioteca.html#dicionario" });
+    if (title) entries.push({ title, description, href: "biblioteca.html?termo=" + encodeURIComponent(title) + "#dicionario" });
   });
   function normalize(value) { return String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR").trim(); }
   input.addEventListener("input", () => {

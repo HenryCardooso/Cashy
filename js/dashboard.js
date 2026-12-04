@@ -1,6 +1,53 @@
 (async function () {
   "use strict";
 
+  // Instala o menu antes das chamadas ao banco para que ele continue acessível
+  // mesmo se o carregamento dos dados do painel falhar.
+  const sidebar = document.getElementById("sidebar");
+  const menuToggle = document.getElementById("menuToggle");
+  function setSidebarOpen(open, restoreToggleFocus = false) {
+    if (!sidebar || !menuToggle) return;
+    sidebar.classList.toggle("open", open);
+    document.body.classList.toggle("sidebar-menu-open", open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    menuToggle.textContent = open ? "×" : "☰";
+    if (open) {
+      requestAnimationFrame(() => {
+        (sidebar.querySelector('.nav-item[aria-current="page"]') || sidebar.querySelector(".nav-item"))?.focus({ preventScroll: true });
+      });
+    } else if (restoreToggleFocus) {
+      menuToggle.focus();
+    }
+  }
+  if (sidebar && menuToggle) {
+    menuToggle.addEventListener("click", () => setSidebarOpen(!sidebar.classList.contains("open")));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Tab" && sidebar.classList.contains("open")) {
+        const focusableItems = [...sidebar.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+          .filter((item) => item.getClientRects().length > 0);
+        const firstItem = focusableItems[0];
+        const lastItem = focusableItems[focusableItems.length - 1];
+        if (event.shiftKey && document.activeElement === firstItem) {
+          event.preventDefault();
+          lastItem?.focus();
+        } else if (!event.shiftKey && document.activeElement === lastItem) {
+          event.preventDefault();
+          firstItem?.focus();
+        }
+      }
+      if (event.key === "Escape" && sidebar.classList.contains("open")) {
+        setSidebarOpen(false, true);
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (sidebar.classList.contains("open") && !sidebar.contains(event.target) && !menuToggle.contains(event.target)) setSidebarOpen(false, true);
+    });
+    sidebar.addEventListener("click", (event) => {
+      if (event.target.closest("a.nav-item")) setSidebarOpen(false);
+    });
+  }
+
   const chartDescription = document.getElementById("chartDescription");
   let user;
   let transactions;
@@ -14,9 +61,16 @@
     [transactions, goals, education, accountProfile] = await Promise.all([CashyAPI.transactions.list(), CashyAPI.goals.list(), CashyAPI.education.get(), CashyAPI.profile.get()]);
     window.cashEducation = education;
     window.cashProfile = accountProfile;
+    publishDashboardData();
   } catch (error) {
+    window.dispatchEvent(new CustomEvent("cashy:dashboard-error", { detail: { message: error.message } }));
     if (chartDescription) chartDescription.textContent = error.message;
     return;
+  }
+
+  function publishDashboardData() {
+    window.CashyDashboardData = { user, transactions, goals };
+    window.dispatchEvent(new CustomEvent("cashy:dashboard-ready", { detail: window.CashyDashboardData }));
   }
 
   const firstName = user.name.trim().split(/\s+/)[0] || "pessoa";
@@ -102,48 +156,6 @@
     finally { location.replace("login.html"); }
   });
 
-  const sidebar = document.getElementById("sidebar");
-  const menuToggle = document.getElementById("menuToggle");
-  function setSidebarOpen(open, restoreToggleFocus = false) {
-    sidebar.classList.toggle("open", open);
-    document.body.classList.toggle("sidebar-menu-open", open);
-    menuToggle.setAttribute("aria-expanded", String(open));
-    menuToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
-    menuToggle.textContent = open ? "×" : "☰";
-    if (open) {
-      requestAnimationFrame(() => {
-        (sidebar.querySelector('.nav-item[aria-current="page"]') || sidebar.querySelector(".nav-item"))?.focus({ preventScroll: true });
-      });
-    } else if (restoreToggleFocus) {
-      menuToggle.focus();
-    }
-  }
-  menuToggle.addEventListener("click", () => setSidebarOpen(!sidebar.classList.contains("open")));
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Tab" && sidebar.classList.contains("open")) {
-      const focusableItems = [...sidebar.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
-        .filter((item) => item.getClientRects().length > 0);
-      const firstItem = focusableItems[0];
-      const lastItem = focusableItems[focusableItems.length - 1];
-      if (event.shiftKey && document.activeElement === firstItem) {
-        event.preventDefault();
-        lastItem?.focus();
-      } else if (!event.shiftKey && document.activeElement === lastItem) {
-        event.preventDefault();
-        firstItem?.focus();
-      }
-    }
-    if (event.key === "Escape" && sidebar.classList.contains("open")) {
-      setSidebarOpen(false, true);
-    }
-  });
-  document.addEventListener("click", (event) => {
-    if (sidebar.classList.contains("open") && !sidebar.contains(event.target) && !menuToggle.contains(event.target)) setSidebarOpen(false, true);
-  });
-  sidebar.addEventListener("click", (event) => {
-    if (event.target.closest("a.nav-item")) setSidebarOpen(false);
-  });
-
   const money = (value) => Number(value).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   renderLearningOverview(window.cashEducation || {}, window.cashProfile || {});
   renderStarterPath();
@@ -189,6 +201,15 @@
   document.getElementById("fecharDialogo").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
 
+  function createEmptyStateAction(label) {
+    const action = document.createElement("button");
+    action.className = "empty-state-action";
+    action.type = "button";
+    action.textContent = label + " →";
+    action.addEventListener("click", () => document.getElementById("adicionarMovimentacao")?.click());
+    return action;
+  }
+
   function updateSummary() {
     includeRecordedPeriods();
     const entries = selectedTransactions();
@@ -204,7 +225,12 @@
     chartDescription.textContent = entries.length ? "Comparação das movimentações salvas na sua conta." : "Cadastre movimentações para montar o comparativo.";
     const chart = document.getElementById("chartEstado");
     if (!entries.length) {
-      chart.replaceChildren(Object.assign(document.createElement("p"), { textContent: "Nenhuma movimentação cadastrada neste período." }));
+      const empty = document.createElement("div");
+      empty.className = "empty-state-content";
+      const message = document.createElement("p");
+      message.textContent = "Nenhuma movimentação cadastrada neste período.";
+      empty.append(message, createEmptyStateAction("Registrar movimentação"));
+      chart.replaceChildren(empty);
       return;
     }
     const max = Math.max(incoming, outgoing, 1);
@@ -263,7 +289,12 @@
     const list = document.getElementById("transactionList");
     const entries = [...transactions].sort((a, b) => b.date.localeCompare(a.date));
     if (!entries.length) {
-      list.replaceChildren(Object.assign(document.createElement("p"), { className: "empty-transactions", textContent: "Você ainda não registrou movimentações." }));
+      const empty = document.createElement("div");
+      empty.className = "empty-transactions empty-state-content";
+      const message = document.createElement("p");
+      message.textContent = "Você ainda não registrou movimentações.";
+      empty.append(message, createEmptyStateAction("Adicionar primeira movimentação"));
+      list.replaceChildren(empty);
       return;
     }
     list.replaceChildren(...entries.slice(0, 4).map((entry) => createTransactionRow(entry, false)));
@@ -274,8 +305,10 @@
     const art = document.getElementById("goalArt");
     const amountRow = document.getElementById("goalAmountRow");
     const button = document.getElementById("editarMeta");
+    const goalPanel = document.getElementById("metas");
     const goalList = document.getElementById("dashboardGoalList");
     goalList.replaceChildren();
+    goalPanel.classList.toggle("is-empty", !goal);
     if (!goal) {
       art.hidden = true;
       amountRow.hidden = true;
@@ -348,6 +381,7 @@
       try {
         const saved = existing ? await CashyAPI.transactions.update(item) : await CashyAPI.transactions.create(item);
         transactions = existing ? transactions.map((entry) => entry.id === saved.id ? saved : entry) : [...transactions, saved];
+        publishDashboardData();
         periodSelect.value = saved.date.slice(0, 7);
         updateSummary();
         renderTransactions();
@@ -389,6 +423,7 @@
       try {
         const saved = existing ? await CashyAPI.goals.update(item) : await CashyAPI.goals.create(item);
         goals = existing ? goals.map((goal) => goal.id === saved.id ? saved : goal) : [...goals, saved];
+        publishDashboardData();
         renderGoal();
         updateSummary();
         dialog.close();
@@ -422,6 +457,7 @@
     try {
       await CashyAPI.transactions.remove(button.dataset.transactionId);
       transactions = transactions.filter((entry) => String(entry.id) !== button.dataset.transactionId);
+      publishDashboardData();
       renderTransactions();
       updateSummary();
       dialog.close();

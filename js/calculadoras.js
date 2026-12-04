@@ -52,10 +52,4 @@
     explanation += " Juros calculados no período: " + money.format(interestTotal) + "; pagamentos simulados: " + money.format(totalPaid) + ". A conta aplica juros ao saldo antes de descontar cada pagamento.";
     return output("Saldo após a simulação: " + money.format(balance), explanation);
   });
-  attach("fixedIncomeForm", "fixedIncomeResult", ({ principal, rate, months }) => {
-    const grossBalance = window.CashyMath.futureValueAnnual(principal, rate / 100, months);
-    const earnings = grossBalance - principal;
-    const years = months / 12;
-    return output("Saldo bruto hipotético: " + money.format(grossBalance), "Sobre " + money.format(principal) + " por " + number.format(months) + " meses (" + number.format(years) + " anos), a taxa anual informada de " + number.format(rate) + "% equivale a " + money.format(earnings) + " de rendimento bruto matemático. Impostos, tarifas, inflação e risco do emissor não estão incluídos.");
-  });
 })();

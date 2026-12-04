@@ -8,13 +8,13 @@
       name="description"
       content="Use calculadoras educativas para entender juros, inflação, poder de compra e parcelamentos."
     />
-    <title>Calculadoras financeiras | Cashy</title>
+    <title>Calculadoras e simulações | Cashy</title>
     <link rel="icon" href="images/logo.png" type="image/png" />
     <link rel="stylesheet" href="css/educacao.css?v=3" />
     <link rel="stylesheet" href="css/accessibility.css?v=3" />
     <link rel="stylesheet" href="css/chatbot.css?v=5" /><link rel="stylesheet" href="css/theme.css" />
     <link rel="stylesheet" href="css/product-polish.css?v=32" />
-    <link rel="stylesheet" href="css/calculadoras.css?v=4" />
+    <link rel="stylesheet" href="css/calculadoras.css?v=5" /><link rel="stylesheet" href="css/portfolio.css?v=1" /><link rel="stylesheet" href="css/consolidated-pages.css?v=2" />
     <script>
       try {
         document.documentElement.dataset.theme =
@@ -25,6 +25,7 @@
     </script>
     <script src="js/theme.js?v=3" defer></script>
       <link rel="stylesheet" href="css/visual-refresh.css?v=10" />
+    <link rel="stylesheet" href="css/visual-finish.css?v=2" />
     <script src="js/motion.js?v=2" defer></script>
 </head>
   <body>
@@ -34,14 +35,13 @@
         >cashy<span>.</span></a
       >
       <nav aria-label="Seções do Cashy">
-        <a href="educacao.html">Aprender</a
-        ><a href="planejamento.html">Planejar</a
-        ><a href="reserva.html">Reserva</a
-        ><a href="calculadoras.html" class="active" aria-current="page"
-          >Calcular</a
-        ><a href="praticar.html">Praticar</a><a href="simulador.html">Simular</a
-        ><a href="biblioteca.html">Consultar</a>
-      <a href="empresas.html">Empresas</a></nav>
+        <a href="educacao.html">Aprender</a>
+        <a href="planejamento.html">Planejar</a>
+        <a class="active" aria-current="page" href="calculadoras.html">Calcular e simular</a>
+        <a href="praticar.html">Praticar</a>
+        <a href="biblioteca.html">Consultar</a>
+        <a href="empresas.html">Empresas</a>
+      </nav>
       <a class="account-link" href="dashboard.html" id="contaLink"
         >Minha conta</a
       >
@@ -58,7 +58,7 @@
           não incluem impostos, tarifas ou condições específicas de produtos.
         </p>
       </section>
-      <div class="calculator-grid">
+      <nav class="page-section-nav" aria-label="Ferramentas financeiras"><a href="#calculadoras">Calculadoras</a><a href="#simulador">Simulador de cenários</a><a href="#carteira-ficticia">Carteira de estudo</a></nav><div class="calculator-grid" id="calculadoras">
         <section class="calculator-card" aria-labelledby="interestTitle">
           <span class="eyebrow">JUROS</span>
           <h2 id="interestTitle">Juros simples e compostos</h2>
@@ -282,65 +282,9 @@
             </p>
           </details>
         </section>
-        <section class="calculator-card" aria-labelledby="fixedIncomeTitle">
-          <span class="eyebrow">EXERCÍCIO DE RENDA FIXA</span>
-          <h2 id="fixedIncomeTitle">Simule uma taxa hipotética</h2>
-          <p>
-            Veja o efeito de uma taxa anual informada por você sobre um valor
-            inicial.
-          </p>
-          <form id="fixedIncomeForm" class="calculator-form">
-            <label
-              >Valor inicial (R$)<input
-                name="principal"
-                type="number"
-                min="0"
-                step="0.01"
-                value="1000"
-                required
-            /></label>
-            <div class="calculator-split">
-              <label
-                >Taxa anual hipotética (%)<input
-                  name="rate"
-                  type="number"
-                  min="0"
-                  max="1000"
-                  step="0.01"
-                  value="8"
-                  required /></label
-              ><label
-                >Prazo (meses)<input
-                  name="months"
-                  type="number"
-                  min="1"
-                  max="600"
-                  step="1"
-                  value="12"
-                  required
-              /></label>
-            </div>
-            <button class="lime-button" type="submit">Simular hipótese</button>
-          </form>
-          <div
-            class="calculator-result"
-            id="fixedIncomeResult"
-            aria-live="polite"
-          >
-            Informe as hipóteses para observar o cálculo.
-          </div>
-          <details class="calculator-explanation">
-            <summary>Limites desta conta</summary>
-            <p>
-              O resultado é bruto e hipotético. Não representa CDB, Tesouro
-              Direto ou oferta real; não inclui impostos, taxas, inflação,
-              liquidez, risco do emissor ou proteção aplicável. Consulte as
-              regras oficiais antes de avaliar um produto.
-            </p>
-          </details>
-        </section>
       </div>
-      <aside class="calculator-note">
+      <section class="simulator-section" id="simulador"><div class="section-intro"><span class="eyebrow">EXPERIMENTE CENÁRIOS</span><h2>Simule para entender.</h2><p>Compare hipóteses com valor inicial, aportes, prazo e taxa anual. Para estudar renda fixa, carregue o exemplo no cenário A e use o cenário B para comparar outra hipótese. Nenhuma taxa é de um produto real.</p></div><div class="scenario-presets"><button class="outline-button" id="loadFixedIncomeExample" type="button">Carregar exemplo de renda fixa</button><p id="fixedIncomePresetStatus" role="status" aria-live="polite">O exemplo usa R$ 1.000, sem aportes mensais, por 12 meses a 8% ao ano.</p></div><div class="scenario-grid"><form class="scenario-card" id="scenarioA" data-scenario="A"><h3>Cenário A</h3><label>Valor inicial (R$)<input name="initial" type="number" min="0" step="0.01" required></label><label>Contribuição mensal (R$)<input name="monthly" type="number" min="0" step="0.01" required></label><div class="split-fields"><label>Prazo<input name="term" type="number" min="1" max="600" step="1" required></label><label>Unidade<select name="unit"><option value="months">Meses</option><option value="years">Anos</option></select></label></div><label>Taxa anual hipotética (%)<input name="rate" type="number" min="0" max="1000" step="0.01" required></label><label>Nome do cenário (opcional)<input name="label" type="text" maxlength="30" placeholder="Ex.: hipótese A"></label><button class="lime-button" type="submit">Calcular cenário A</button><output class="scenario-result" id="resultA" aria-live="polite"></output></form><form class="scenario-card" id="scenarioB" data-scenario="B"><h3>Cenário B</h3><label>Valor inicial (R$)<input name="initial" type="number" min="0" step="0.01" required></label><label>Contribuição mensal (R$)<input name="monthly" type="number" min="0" step="0.01" required></label><div class="split-fields"><label>Prazo<input name="term" type="number" min="1" max="600" step="1" required></label><label>Unidade<select name="unit"><option value="months">Meses</option><option value="years">Anos</option></select></label></div><label>Taxa anual hipotética (%)<input name="rate" type="number" min="0" max="1000" step="0.01" required></label><label>Nome do cenário (opcional)<input name="label" type="text" maxlength="30" placeholder="Ex.: hipótese A"></label><button class="lime-button" type="submit">Calcular cenário B</button><output class="scenario-result" id="resultB" aria-live="polite"></output></form></div><div class="comparison-panel" id="comparisonPanel" hidden><h3>Comparação dos cenários</h3><div id="comparisonContent"></div></div><aside class="simulator-note simulator-source-note"><strong>Fonte e data dos valores:</strong> os valores, aportes, prazos e taxas são informados por você. O Cashy não consulta Selic, CDI, IPCA, dólar ou taxas reais de produtos; por isso, não há cotação nem data de atualização de mercado nesta conta. A taxa anual informada é convertida em taxa mensal equivalente. A simulação supõe taxa constante e aportes no fim de cada mês, sem descontar impostos, custos ou inflação. É apenas um exercício matemático, não uma previsão ou recomendação.</aside></section><section class="portfolio-simulator" id="carteira-ficticia" aria-labelledby="portfolioTitle"><div class="section-intro"><span class="eyebrow">LABORATÓRIO DE INVESTIMENTOS · FICTÍCIO</span><h2 id="portfolioTitle">Monte uma carteira de estudo.</h2><p>Distribua valores entre três classes e informe seus próprios retornos hipotéticos. Nenhum ativo real é comprado ou consultado.</p></div><form id="portfolioForm" class="portfolio-form"><label class="portfolio-term">Prazo da hipótese (meses)<input name="months" type="number" min="1" max="600" step="1" value="12" required></label><div class="portfolio-allocations"><fieldset><legend>Renda fixa · exercício</legend><label>Valor inicial (R$)<input name="fixedAmount" type="number" min="0" step="0.01" value="1000" required></label><label>Retorno anual hipotético (%)<input name="fixedRate" type="number" min="-100" max="1000" step="0.01" value="0" required></label></fieldset><fieldset><legend>Fundos · exercício</legend><label>Valor inicial (R$)<input name="fundAmount" type="number" min="0" step="0.01" value="0" required></label><label>Retorno anual hipotético (%)<input name="fundRate" type="number" min="-100" max="1000" step="0.01" value="0" required></label></fieldset><fieldset><legend>Ações · exercício</legend><label>Valor inicial (R$)<input name="equityAmount" type="number" min="0" step="0.01" value="0" required></label><label>Retorno anual hipotético (%)<input name="equityRate" type="number" min="-100" max="1000" step="0.01" value="0" required></label></fieldset></div><button class="lime-button" type="submit">Calcular carteira fictícia</button></form><div id="portfolioResult" class="portfolio-result" aria-live="polite"><p>O resultado aparece aqui. As classes são categorias de estudo e não indicam recomendação.</p></div><p class="portfolio-disclaimer">Exercício matemático local: os dados não são salvos nem enviados ao servidor. Retornos hipotéticos constantes não representam desempenho real; não incluem impostos, taxas, inflação, liquidez ou risco específico. Retornos negativos são possíveis.</p></section>
+<aside class="calculator-note">
         Os resultados ajudam a visualizar conceitos. As taxas são informadas por
         você; o Cashy não consulta cotações nem recomenda decisões de compra,
         venda, crédito ou investimento.
@@ -354,10 +298,10 @@
       </footer>
     </main>
     <script src="js/financial-math.js?v=1"></script>
-    <script src="js/calculadoras.js?v=4"></script>
+    <script src="js/calculadoras.js?v=5"></script><script src="js/simulador.js?v=5"></script>
     <script src="js/api.js?v=8"></script>
     <script src="js/education-nav.js?v=1"></script>
     <script src="js/chatbot.js?v=7"></script>
-    <script src="js/tour.js?v=7"></script>
+    <script src="js/tour.js?v=8"></script>
   </body>
 </html>

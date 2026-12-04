@@ -3,32 +3,35 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f8f7f2">
   <title>Perfil e configurações | Cashy</title><link rel="icon" href="images/logo.png" type="image/png">
-  <link rel="stylesheet" href="css/dashboard.css?v=2"><link rel="stylesheet" href="css/workspace.css?v=3"><link rel="stylesheet" href="css/accessibility.css?v=3"><link rel="stylesheet" href="css/chatbot.css?v=5"><link rel="stylesheet" href="css/theme.css"><link rel="stylesheet" href="css/product-polish.css?v=32">
+  <link rel="stylesheet" href="css/dashboard.css?v=2"><link rel="stylesheet" href="css/workspace.css?v=3"><link rel="stylesheet" href="css/accessibility.css?v=3"><link rel="stylesheet" href="css/chatbot.css?v=5"><link rel="stylesheet" href="css/theme.css"><link rel="stylesheet" href="css/product-polish.css?v=34">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("cashyTema")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script><script src="js/theme.js?v=3" defer></script>
     <link rel="stylesheet" href="css/visual-refresh.css?v=10" />
+    <link rel="stylesheet" href="css/visual-finish.css?v=2" />
     <script src="js/motion.js?v=2" defer></script>
 </head>
 <body data-page="perfil">
   <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
-  <aside class="sidebar" id="sidebar"><a class="brand" href="dashboard.html"><img src="images/logo.png" alt="Cashy"></a><span class="side-label">MENU PRINCIPAL</span><nav aria-label="Menu principal">
-  <a class="nav-item "  href="dashboard.html"><span aria-hidden="true">▦</span> Visão geral</a>
-  <a class="nav-item "  href="movimentacoes.html"><span aria-hidden="true">↕</span> Movimentações</a>
-  <a class="nav-item "  href="metas.html"><span aria-hidden="true">◎</span> Minhas metas</a>
-  <a class="nav-item "  href="relatorios.html"><span aria-hidden="true">▤</span> Relatórios</a>
+  <aside class="sidebar" id="sidebar"><a class="brand" href="dashboard.html"><img src="images/logo.png" alt="Cashy"></a><span class="side-label">MENU PRINCIPAL</span>
+<nav aria-label="Menu principal">
+  <a class="nav-item" href="dashboard.html"><span aria-hidden="true">▦</span> Painel e relatórios</a>
+  <a class="nav-item" href="movimentacoes.html"><span aria-hidden="true">↕</span> Movimentações</a>
+  <a class="nav-item" href="metas.html"><span aria-hidden="true">◎</span> Minhas metas</a>
+
   <a class="nav-item selected" aria-current="page" href="perfil.html"><span aria-hidden="true">◉</span> Perfil e configurações</a>
-</nav>      <span class="side-label education-side-label">EDUCAÇÃO FINANCEIRA</span>
-      <nav class="education-nav" aria-label="Educação financeira">
+</nav>
+<span class="side-label education-side-label">EDUCAÇÃO FINANCEIRA</span>
+<nav class="education-nav" aria-label="Educação financeira">
   <a class="nav-item" href="educacao.html"><span aria-hidden="true">↗</span> Aprender</a>
-  <a class="nav-item" href="planejamento.html"><span aria-hidden="true">◌</span> Planejar orçamento</a>
-  <a class="nav-item" href="reserva.html"><span aria-hidden="true">○</span> Reserva de emergência</a>
-  <a class="nav-item" href="calculadoras.html"><span aria-hidden="true">∑</span> Calculadoras</a>
+  <a class="nav-item" href="planejamento.html"><span aria-hidden="true">◌</span> Planejar orçamento e reserva</a>
+  
+  <a class="nav-item" href="calculadoras.html"><span aria-hidden="true">∑</span> Calculadoras e simuladores</a>
   <a class="nav-item" href="diagnostico.html"><span aria-hidden="true">◎</span> Meu ponto de partida</a>
   <a class="nav-item" href="praticar.html"><span aria-hidden="true">✓</span> Praticar</a>
-  <a class="nav-item" href="simulador.html"><span aria-hidden="true">∿</span> Simular</a>
+  
   <a class="nav-item" href="biblioteca.html"><span aria-hidden="true">⌕</span> Consultar</a>
   <a class="nav-item" href="empresas.html"><span aria-hidden="true">▧</span> Cashy Empresas</a>
 </nav>
-<div class="sidebar-bottom">
+      <div class="sidebar-bottom">
   <a class="help-card" href="index.html#como-funciona"><span>✦</span><strong>Um passo de cada vez</strong><p>Volte ao guia para conhecer o básico.</p></a>
   <a class="nav-item" href="privacidade.html"><span aria-hidden="true">⌕</span> Privacidade e dados</a>
   <a class="nav-item" href="termos.html"><span aria-hidden="true">§</span> Termos de uso</a>
@@ -51,6 +54,6 @@
     </div>
   </main>
   <dialog class="cashy-dialog" id="deleteAccountDialog" aria-labelledby="deleteAccountTitle"><div class="dialog-shell"><button class="dialog-close" id="closeDeleteAccount" type="button" aria-label="Fechar">×</button><span class="eyebrow">AÇÃO PERMANENTE</span><h2 id="deleteAccountTitle">Confirmar exclusão da conta</h2><p>Seu perfil, e-mail, movimentações, metas e progresso de aprendizagem serão removidos. Para confirmar, digite EXCLUIR e informe sua senha atual.</p><form id="deleteAccountForm" class="profile-form"><label>Digite EXCLUIR<input name="confirmation" autocomplete="off" required></label><label>Senha atual<input name="password" type="password" autocomplete="current-password" required></label><p class="dialog-status" id="deleteAccountStatus" role="status" aria-live="polite"></p><button class="danger-button" type="submit">Excluir conta definitivamente</button></form></div></dialog>
-  <script src="js/api.js?v=8"></script><script src="js/cursos-data.js?v=2"></script><script src="js/profile.js?v=2"></script><script src="js/chatbot.js?v=7"></script>
-<script src="js/tour.js?v=7"></script></body></html>
+  <script src="js/api.js?v=8"></script><script src="js/cursos-data.js?v=2"></script><script src="js/profile.js?v=3"></script><script src="js/chatbot.js?v=7"></script>
+<script src="js/tour.js?v=8"></script></body></html>
 
