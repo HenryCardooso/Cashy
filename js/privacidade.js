@@ -4,6 +4,10 @@
   const status = document.getElementById("deleteStatus");
   const exportButton = document.getElementById("exportData");
   const exportStatus = document.getElementById("exportStatus");
+  const deleteDialog = document.getElementById("deleteConfirmDialog");
+  const deleteForm = document.getElementById("deleteConfirmForm");
+  const deletePassword = document.getElementById("deletePassword");
+  const deleteConfirmStatus = document.getElementById("deleteConfirmStatus");
   const localDataKeys = [
     "cashyAulas:visitante",
     "cashyChecklist:visitante",
@@ -45,6 +49,24 @@
     });
     return complete;
   }
+  function requestPasswordConfirmation() {
+    deletePassword.value = "";
+    deleteConfirmStatus.textContent = "";
+    deleteDialog.returnValue = "";
+    deleteDialog.showModal();
+    requestAnimationFrame(() => deletePassword.focus());
+    return new Promise((resolve) => {
+      deleteDialog.addEventListener("close", () => {
+        resolve(deleteDialog.returnValue === "confirm" ? deletePassword.value : null);
+      }, { once: true });
+    });
+  }
+  deleteForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!deleteForm.reportValidity()) return;
+    deleteDialog.close("confirm");
+  });
+  document.getElementById("cancelDeleteConfirm").addEventListener("click", () => deleteDialog.close("cancel"));
 
   try {
     sessionData = await CashyAPI.auth.me();
@@ -92,7 +114,7 @@
 
     if (user) {
       try {
-        const password = window.prompt("Digite sua senha atual para confirmar a exclusão da conta.");
+        const password = await requestPasswordConfirmation();
         if (password === null) { button.disabled = false; return; }
         await CashyAPI.account.remove(password);
         const localDataCleared = clearLocalData();

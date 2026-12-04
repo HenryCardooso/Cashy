@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -7,19 +7,18 @@
       <meta name="description" content="Saiba quais dados o Cashy usa, como são guardados e como exportá-los ou apagá-los.">
   <title>Privacidade e dados | Cashy</title>
   <link rel="icon" href="images/logo.png" type="image/png">
-  <link rel="stylesheet" href="css/legal.css">
+  <link rel="stylesheet" href="css/legal.css?v=2">
   <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/product-polish.css?v=29">
+  <link rel="stylesheet" href="css/product-polish.css?v=32">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("cashyTema")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
-  <script src="js/theme.js?v=2" defer></script>
-    <link rel="stylesheet" href="css/visual-refresh.css?v=9" />
-    <script src="js/motion.js?v=1" defer></script>
+  <script src="js/theme.js?v=3" defer></script>
+    <link rel="stylesheet" href="css/visual-refresh.css?v=10" />
+    <script src="js/motion.js?v=2" defer></script>
 </head>
 <body data-legal="privacy">
   <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
   <header class="legal-header"><a class="legal-logo" href="index.html">cashy<span>.</span></a><a href="index.html">Voltar ao início</a></header>
   <main class="legal-main" id="main-content" tabindex="-1">
-    <a class="legal-back" href="index.html">← Voltar para o Cashy</a>
     <article class="legal-card">
       <img class="legal-card-art" src="images/ilustracao-privacidade.svg" alt="" aria-hidden="true">
       <span class="eyebrow">INFORMAÇÃO CLARA</span>
@@ -63,6 +62,20 @@
         <button class="delete-button" id="deleteData" type="button">Carregando…</button>
         <p class="status-message" id="deleteStatus" role="status" aria-live="polite"></p>
       </section>
+
+      <dialog class="delete-confirm-dialog" id="deleteConfirmDialog" aria-labelledby="deleteConfirmTitle">
+        <form id="deleteConfirmForm" class="delete-confirm-card">
+          <h2 id="deleteConfirmTitle">Confirmar exclusão da conta</h2>
+          <p>Digite sua senha atual para confirmar. A senha será enviada apenas para validar a exclusão da conta.</p>
+          <label for="deletePassword">Senha atual</label>
+          <input id="deletePassword" name="password" type="password" autocomplete="current-password" required />
+          <p class="delete-confirm-status" id="deleteConfirmStatus" role="status" aria-live="polite"></p>
+          <div class="delete-confirm-actions">
+            <button class="delete-confirm-cancel" id="cancelDeleteConfirm" type="button">Cancelar</button>
+            <button class="delete-confirm-submit" type="submit">Excluir conta</button>
+          </div>
+        </form>
+      </dialog>
 
       <h2>Conteúdo educativo</h2>
       <p>Textos, cursos, quizzes, simuladores e oficina de orçamento são educativos. A oficina não conecta contas bancárias nem importa transações; seus planos locais podem ser removidos dentro da atividade ou ao limpar os dados do navegador. As ferramentas não constituem recomendação de investimento e não garantem resultados.</p>

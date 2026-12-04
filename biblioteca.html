@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
@@ -11,11 +11,12 @@
     <title>Consultar | Cashy</title>
     <link rel="icon" href="images/logo.png" type="image/png" />
     <link rel="stylesheet" href="css/educacao.css?v=3" />
-    <link rel="stylesheet" href="css/accessibility.css?v=2" />
+    <link rel="stylesheet" href="css/accessibility.css?v=3" />
     <link rel="stylesheet" href="css/chatbot.css?v=5" />
     <link rel="stylesheet" href="css/theme.css" />
-    <link rel="stylesheet" href="css/product-polish.css?v=29" />
+    <link rel="stylesheet" href="css/product-polish.css?v=32" />
     <link rel="stylesheet" href="css/site-search.css?v=1" />
+    <link rel="stylesheet" href="css/indicators.css?v=1" />
     <script>
       try {
         document.documentElement.dataset.theme =
@@ -24,9 +25,9 @@
         document.documentElement.dataset.theme = "light";
       }
     </script>
-    <script src="js/theme.js?v=2" defer></script>
-      <link rel="stylesheet" href="css/visual-refresh.css?v=9" />
-    <script src="js/motion.js?v=1" defer></script>
+    <script src="js/theme.js?v=3" defer></script>
+      <link rel="stylesheet" href="css/visual-refresh.css?v=10" />
+    <script src="js/motion.js?v=2" defer></script>
 </head>
   <body>
     <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
@@ -75,6 +76,44 @@
           aria-label="Resultados da busca"
           hidden
         ></ul>
+      </section>
+      <section class="indicator-section" id="indicadores" aria-labelledby="indicatorTitle">
+        <div class="section-intro">
+          <span class="eyebrow">DADOS ECONÔMICOS OFICIAIS</span>
+          <h2 id="indicatorTitle">Acompanhe indicadores.</h2>
+          <p>Consulte a Meta Selic e o IPCA mensal com data de referência e histórico. Os dados vêm das séries públicas do Banco Central.</p>
+        </div>
+        <p class="indicator-status" id="indicatorStatus" role="status" aria-live="polite">Carregando indicadores oficiais…</p>
+        <div class="indicator-metrics" id="indicatorMetrics" aria-live="polite"></div>
+        <div class="indicator-controls">
+          <label for="indicatorSeries">Indicador
+            <select id="indicatorSeries" disabled>
+              <option value="selic">Meta Selic</option>
+              <option value="ipca">IPCA mensal</option>
+            </select>
+          </label>
+          <div class="indicator-period" role="group" aria-label="Período do gráfico">
+            <button type="button" data-period="6" aria-pressed="false" disabled>6 meses</button>
+            <button type="button" data-period="12" aria-pressed="true" disabled>12 meses</button>
+            <button type="button" data-period="24" aria-pressed="false" disabled>24 meses</button>
+          </div>
+        </div>
+        <figure class="indicator-chart-wrap">
+          <svg class="indicator-chart" id="indicatorChart" viewBox="0 0 800 280" role="img" aria-labelledby="chartTitle chartDescription"><title id="chartTitle">Histórico do indicador selecionado</title><desc id="chartDescription">O gráfico será apresentado após o carregamento das observações.</desc></svg>
+          <figcaption id="indicatorChartCaption">O histórico aparecerá após carregar os dados.</figcaption>
+        </figure>
+        <details class="indicator-data-details">
+          <summary>Ver observações em tabela</summary>
+          <div class="indicator-table-wrap">
+            <table class="indicator-table">
+              <caption id="indicatorTableCaption">Observações recentes</caption>
+              <thead><tr><th scope="col">Referência</th><th scope="col">Valor</th></tr></thead>
+              <tbody id="indicatorTableBody"></tbody>
+            </table>
+          </div>
+        </details>
+        <p class="indicator-attribution">Fonte: <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json" target="_blank" rel="noopener noreferrer">Banco Central do Brasil · SGS 432 (Meta Selic)</a> e <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json" target="_blank" rel="noopener noreferrer">SGS 433 (IPCA)</a>.</p>
+        <p class="indicator-disclaimer">As datas exibidas indicam a referência de cada observação. Indicadores ajudam a entender a economia, mas não representam cotações de produtos nem recomendação de investimento.</p>
       </section>
       <section class="dictionary-section" id="dicionario">
         <div class="section-intro">
@@ -175,10 +214,11 @@
     </main>
     <script src="js/cursos-data.js?v=2"></script>
     <script src="js/biblioteca.js?v=1"></script>
+    <script src="js/indicators.js?v=1"></script>
     <script src="js/site-search.js?v=1"></script>
     <script src="js/api.js?v=8"></script>
     <script src="js/education-nav.js?v=1"></script>
-    <script src="js/chatbot.js?v=6"></script>
+    <script src="js/chatbot.js?v=7"></script>
     <script src="js/tour.js?v=7"></script>
   </body>
 </html>

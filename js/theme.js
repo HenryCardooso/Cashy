@@ -19,9 +19,9 @@
     if (button) {
       const light = theme === "light";
       button.innerHTML = '<span aria-hidden="true">' + (light ? "☾" : "☼") + "</span>";
-      button.setAttribute("aria-label", light ? "Ativar modo escuro" : "Ativar modo claro");
+      button.setAttribute("aria-label", "Alternar tema claro ou escuro");
       button.title = light ? "Ativar modo escuro" : "Ativar modo claro";
-      button.setAttribute("aria-pressed", String(light));
+      button.setAttribute("aria-pressed", String(!light));
     }
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f8f7f2" : "#171b18");
     if (shouldAnimate) {

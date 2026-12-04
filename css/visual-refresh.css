@@ -8,6 +8,10 @@
   --ds-muted: #a9b7ac;
   --ds-accent: #79dda2;
   --ds-accent-strong: #17764a;
+  --ds-action-bg: #17764a;
+  --ds-action-text: #ffffff;
+  --ds-action-hover-bg: #79dda2;
+  --ds-action-hover-text: #102016;
   --ds-lime: #80e3a9;
   --ds-blue: #74c3a7;
   --ds-violet: #b8a3e4;
@@ -48,6 +52,10 @@ html[data-theme="light"] {
   --ds-muted: #536357;
   --ds-accent: #157e50;
   --ds-accent-strong: #0c613d;
+  --ds-action-bg: #0c613d;
+  --ds-action-text: #ffffff;
+  --ds-action-hover-bg: #157e50;
+  --ds-action-hover-text: #ffffff;
   --ds-lime: #16814d;
   --ds-blue: #317e6d;
   --ds-violet: #6b579f;
@@ -369,13 +377,17 @@ html[data-theme="light"] .cta {
 
 html[data-theme="light"] .btn-green,
 html[data-theme="light"] .lime-button,
-html[data-theme="light"] .login-button,
+html[data-theme="light"] .login-button {
+  border-color: var(--ds-action-bg);
+  background: var(--ds-action-bg);
+  color: var(--ds-action-text);
+}
 html[data-theme="light"] .btn-green:hover,
 html[data-theme="light"] .lime-button:hover,
 html[data-theme="light"] .login-button:hover {
-  border-color: var(--ds-accent);
-  background: var(--ds-accent);
-  color: #102217;
+  border-color: var(--ds-action-hover-bg);
+  background: var(--ds-action-hover-bg);
+  color: var(--ds-action-hover-text);
 }
 
 html:not([data-theme="light"]) body.home-page .hero,
@@ -612,4 +624,46 @@ body.overview-page.sidebar-menu-open::before {
   z-index: 1200;
   background: rgba(5, 15, 8, .56);
   backdrop-filter: blur(3px);
+}
+
+/* Keep primary actions legible and consistent across themes. */
+.insight-button {
+  border-color: var(--ds-action-bg);
+  background: var(--ds-action-bg);
+  color: var(--ds-action-text);
+}
+.insight-button:hover {
+  border-color: var(--ds-action-hover-bg);
+  background: var(--ds-action-hover-bg);
+  color: var(--ds-action-hover-text);
+}
+.dialog-form button {
+  border-color: var(--ds-action-bg);
+  background: var(--ds-action-bg);
+  color: var(--ds-action-text);
+}
+.dialog-form button:hover {
+  border-color: var(--ds-action-hover-bg);
+  background: var(--ds-action-hover-bg);
+  color: var(--ds-action-hover-text);
+}
+.btn-green, .lime-button, .login-button, .add-transaction {
+  border-color: var(--ds-action-bg);
+  background: var(--ds-action-bg);
+  color: var(--ds-action-text);
+}
+.btn-green:hover, .lime-button:hover, .login-button:hover, .add-transaction:hover {
+  border-color: var(--ds-action-hover-bg);
+  background: var(--ds-action-hover-bg);
+  color: var(--ds-action-hover-text);
+}
+.home-page .cta .btn-light { color: var(--ds-accent-strong); }
+.home-page .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.home-page .btn-large { display: inline-flex; align-items: center; gap: 8px; }
+.home-page .btn-large span { margin-left: 0; }
+.login-container { gap: clamp(24px, 4vw, 52px); }
+.login-box { padding: clamp(26px, 3vw, 38px) clamp(24px, 3.5vw, 44px); }
+@media (max-width: 760px) {
+  .home-page .features { grid-template-columns: minmax(0, 1fr); }
+  .login-box { padding: 24px; }
 }

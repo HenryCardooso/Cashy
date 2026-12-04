@@ -2348,10 +2348,13 @@ a:hover { color: var(--ds-accent-strong); }
   font-weight: 650;
 }
 .btn-green, .lime-button, .login-button, .add-transaction {
-  background: var(--ds-accent) !important;
-  color: #fff !important;
+  background: var(--ds-action-bg);
+  color: var(--ds-action-text);
 }
-.btn-green:hover, .lime-button:hover, .login-button:hover, .add-transaction:hover { background: var(--ds-accent-strong) !important; }
+.btn-green:hover, .lime-button:hover, .login-button:hover, .add-transaction:hover {
+  background: var(--ds-action-hover-bg);
+  color: var(--ds-action-hover-text);
+}
 .btn-outline, .btn-ghost, .outline-button { border-color: var(--ds-line); color: var(--ds-text); }
 .btn:hover, .lime-button:hover, .feature:hover, .lesson-card:hover, .source-card:hover, .goal-item:hover { transform: none; box-shadow: none; }
 .theme-toggle { border-radius: 5px; background: transparent; color: var(--ds-text); border-color: var(--ds-line); box-shadow: none; }
@@ -2438,7 +2441,7 @@ a:hover { color: var(--ds-accent-strong); }
 .home-page .cta { margin: 0; padding: clamp(34px, 6vw, 68px) max(24px, calc((100vw - 1160px) / 2)); display: flex; gap: 28px; align-items: center; justify-content: space-between; border: 0; border-radius: 0; background: var(--ds-accent); color: #fff; }
 .home-page .cta h2 { max-width: 720px; margin: 10px 0; color: #fff; font-size: clamp(30px, 4vw, 48px); }
 .home-page .cta .eyebrow, .home-page .cta p { color: #e4efe8; }
-.home-page .cta .btn-light { flex: 0 0 auto; border-radius: 5px; background: #fff; color: var(--ds-accent); }
+.home-page .cta .btn-light { flex: 0 0 auto; border-radius: 5px; background: #fff; color: var(--ds-accent-strong); }
 .home-page footer { width: min(100% - 48px, 1160px); margin: 0 auto; padding: 36px 0; color: var(--ds-muted); background: none; }
 .home-page footer > span { display: block; padding-top: 24px; border-top: 1px solid var(--ds-line); }
 
@@ -2536,7 +2539,7 @@ a:hover { color: var(--ds-accent-strong); }
 .insight-image, .insight-decoration, .insight-icon { display: none !important; }
 .insight h2 { font: 600 1.8rem/1.2 Georgia, serif; }
 .insight p { color: var(--ds-muted); font-size: .95rem; }
-.insight-button { border-radius: 5px; background: var(--ds-accent); color: #fff; }
+.insight-button { border-radius: 5px; background: var(--ds-action-bg); color: var(--ds-action-text); }
 .goal-ring { background: conic-gradient(var(--ds-accent) 0 68%, var(--ds-line) 68% 100%); }
 .goal-ring:before { background: var(--ds-surface); }
 .goal-item { padding: 17px; border-left: 1px solid var(--ds-line) !important; }

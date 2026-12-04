@@ -85,7 +85,7 @@ foreach ($cleanMessages as $message) {
 $payload = json_encode([
     'model' => $model,
     'messages' => $groqMessages,
-    'max_completion_tokens' => 450,
+    'max_completion_tokens' => 1200,
     'temperature' => 0.4,
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
 

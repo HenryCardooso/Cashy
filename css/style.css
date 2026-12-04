@@ -162,10 +162,13 @@ button:focus-visible {
 
 .btn-large {
   padding: 15px 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .btn-large span {
-  margin-left: 14px;
+  margin-left: 0;
 }
 
 .menu-btn {

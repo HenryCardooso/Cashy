@@ -12,7 +12,27 @@
   const now = new Date(); monthInput.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
 
   const menuToggle = document.getElementById("menuToggle"), sidebar = document.getElementById("sidebar");
-  menuToggle.addEventListener("click", () => { const open = !sidebar.classList.contains("open"); sidebar.classList.toggle("open", open); menuToggle.setAttribute("aria-expanded", String(open)); menuToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu"); });
+  function setSidebarOpen(open) {
+    sidebar.classList.toggle("open", open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    menuToggle.textContent = open ? "×" : "☰";
+  }
+  menuToggle.addEventListener("click", () => setSidebarOpen(!sidebar.classList.contains("open")));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && sidebar.classList.contains("open")) {
+      setSidebarOpen(false);
+      menuToggle.focus();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (window.innerWidth <= 760 && sidebar.classList.contains("open") && !sidebar.contains(event.target) && !menuToggle.contains(event.target)) {
+      setSidebarOpen(false);
+    }
+  });
+  sidebar.addEventListener("click", (event) => {
+    if (event.target.closest("a.nav-item")) setSidebarOpen(false);
+  });
 
   try {
     const session = await CashyAPI.auth.me();

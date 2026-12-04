@@ -75,7 +75,7 @@
     const firstName = document.getElementById("memberFirstName");
     if (firstName) firstName.textContent = user && user.name ? user.name.trim().split(/\s+/)[0] : "pessoa";
     const homeActions = [
-      ["homePrimaryAction", authenticated ? "dashboard.html" : "login.html?modo=cadastro", authenticated ? "Abrir meu painel →" : "Criar minha conta →"]
+      ["homePrimaryAction", authenticated ? "dashboard.html" : "login.html", authenticated ? "Abrir meu painel →" : "Acessar minha conta →"]
     ];
     homeActions.forEach(([id, href, label]) => { const link = document.getElementById(id); if (link) { link.href = href; link.textContent = label; } });
     window.dispatchEvent(new CustomEvent("cashy:auth-state", { detail: { authenticated: Boolean(user) } }));

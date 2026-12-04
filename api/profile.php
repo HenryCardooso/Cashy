@@ -20,6 +20,10 @@ try {
             FROM users u JOIN user_profiles p ON p.user_id = u.user_id WHERE u.user_id = ?');
         $query->execute([$userId]);
         $row = $query->fetch();
+        if (!$row) {
+            api_clear_session();
+            api_error('unauthorized', 'Entre na sua conta para continuar.', 401);
+        }
         $preferences = json_decode((string)$row['notification_preferences'], true);
         api_json(['ok' => true, 'profile' => [
             'name' => $row['full_name'], 'email' => $row['email'], 'created_at' => $row['created_at'],

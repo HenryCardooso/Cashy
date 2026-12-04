@@ -32,7 +32,7 @@
     "biblioteca.html": [["#termSearch", "Dicionário", "Pesquise conceitos financeiros explicados em linguagem simples."], [".sources-section", "Fontes", "Aprofunde o estudo em materiais de fontes oficiais."]]
   };
 
-  const style = document.createElement("link"); style.rel = "stylesheet"; style.href = "css/tour.css?v=3"; document.head.append(style);
+  const style = document.createElement("link"); style.rel = "stylesheet"; style.href = "css/tour.css?v=4"; document.head.append(style);
   const mobileHelpStyle = document.createElement("style"); mobileHelpStyle.textContent = "@media(max-width:720px){.tour-help{position:fixed;display:grid;place-items:center;left:14px;right:auto;bottom:max(14px,env(safe-area-inset-bottom));width:42px;height:42px;margin:0}}"; document.head.append(mobileHelpStyle);
   const overlay = document.createElement("div"); overlay.className = "tour-spotlight"; overlay.hidden = true; overlay.setAttribute("aria-hidden", "true"); document.body.append(overlay);
   const dialog = document.createElement("section"); dialog.className = "tour-popover"; dialog.hidden = true; dialog.setAttribute("role", "dialog"); dialog.setAttribute("aria-modal", "false"); dialog.tabIndex = -1; dialog.setAttribute("aria-labelledby", "tourTitle"); dialog.innerHTML = '<div class="tour-progress"><span id="tourProgress"></span><button type="button" data-tour="exit" aria-label="Fechar tour">×</button></div><h2 id="tourTitle"></h2><p id="tourText" aria-live="polite"></p><div class="tour-actions"><button type="button" data-tour="back">Voltar</button><button type="button" data-tour="skip">Pular</button><button type="button" data-tour="next" class="tour-primary">Próximo</button></div>'; document.body.append(dialog);

@@ -125,7 +125,6 @@
     suggestions.hidden = true;
     if (!retryBubble) {
       addMessage("user", content);
-      messages.push({ role: "user", content });
     } else {
       retryBubble.textContent = "Pensando…";
       retryBubble.classList.add("is-loading");
@@ -139,9 +138,11 @@
     const waiting = retryBubble || addMessage("assistant", "Pensando…");
     waiting.classList.add("is-loading");
     try {
-      const result = await window.CashyAPI.chat.send(messages.slice(-8));
+      const requestMessages = [...messages, { role: "user", content }].slice(-8);
+      const result = await window.CashyAPI.chat.send(requestMessages);
       waiting.textContent = result.answer;
       waiting.classList.remove("is-loading");
+      messages.push({ role: "user", content });
       messages.push({ role: "assistant", content: result.answer });
       while (messages.length > 8) messages.shift();
       showSuggestions();
